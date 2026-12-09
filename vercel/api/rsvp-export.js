@@ -1,5 +1,6 @@
 import { requestExportToken, exportTokenValid } from "../lib/auth.js";
 import { loadWorkbookBuffer } from "../lib/storage.js";
+import { EXPORT_FILENAME } from "../lib/constants.js";
 
 export default async function handler(req, res) {
   if (req.method !== "GET") {
@@ -50,7 +51,7 @@ export default async function handler(req, res) {
     "Content-Type",
     "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
   );
-  res.setHeader("Content-Disposition", 'attachment; filename="rsvp-matrimonio.xlsx"');
+  res.setHeader("Content-Disposition", `attachment; filename="${EXPORT_FILENAME}"`);
   res.setHeader("Cache-Control", "no-store");
   res.end(file);
 }

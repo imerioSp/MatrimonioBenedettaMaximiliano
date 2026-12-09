@@ -1,4 +1,16 @@
-export const ALLOWED_ORIGIN_DEFAULT = "https://imeriosp.github.io";
+// Unica origine consentita per CORS (sito su GitHub Pages). Fissa nel codice:
+// nessuna env var può aggiungere altre origini o wildcard.
+export const ALLOWED_ORIGIN = "https://imeriosp.github.io";
+
+// Nomi degli sposi usati nei testi del backend (mail, metadati Excel).
+export const COUPLE_NAMES = "Benedetta & Maximiliano";
+
+// Nome del file Excel scaricato (export e pagina admin).
+export const EXPORT_FILENAME = "rsvp-matrimonio-benedetta-maximiliano.xlsx";
+
+// Prefisso dedicato nello store Vercel Blob: separa i dati di questo matrimonio
+// da quelli di matrimonio-rsvp anche se, per errore, venisse collegato lo stesso store.
+export const BLOB_PREFIX = "matrimonio-bm/";
 
 export const ATTENDANCE_VALUES = ["Sì, ci sarò", "No, purtroppo non potrò"];
 
@@ -39,5 +51,5 @@ export const ADMIN_RATE_LIMIT = {
   max: 40
 };
 
-export const BLOB_JSON_PATH = "rsvp/submissions.json";
-export const BLOB_XLSX_PATH = "rsvp/rsvp-matrimonio.xlsx";
+export const BLOB_JSON_PATH = `${BLOB_PREFIX}rsvp/submissions.json`;
+export const BLOB_XLSX_PATH = `${BLOB_PREFIX}rsvp/${EXPORT_FILENAME}`;

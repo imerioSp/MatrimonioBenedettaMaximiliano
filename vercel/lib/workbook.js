@@ -1,4 +1,5 @@
 import ExcelJS from "exceljs";
+import { COUPLE_NAMES } from "./constants.js";
 
 export const COLUMNS = [
   { header: "Data e ora (UTC)", key: "receivedAt", width: 24 },
@@ -20,7 +21,7 @@ export const COLUMNS = [
  */
 export async function buildWorkbook(records) {
   const workbook = new ExcelJS.Workbook();
-  workbook.creator = "RSVP Matrimonio Imerio e Marilena";
+  workbook.creator = `RSVP Matrimonio ${COUPLE_NAMES}`;
   workbook.created = new Date();
 
   const sheet = workbook.addWorksheet("Conferme RSVP", {
