@@ -85,8 +85,10 @@ export function validateRsvp(body) {
     return { ok: false, error: "Il campo allergie è troppo lungo." };
   }
 
+  // Alloggio: il sito di Benedetta e Maximiliano non chiede più l'hotel, quindi
+  // il campo è facoltativo; se presente deve restare uno dei valori noti.
   const hotel = asString(body.hotel);
-  if (!HOTEL_VALUES.includes(hotel)) {
+  if (hotel && !HOTEL_VALUES.includes(hotel)) {
     return { ok: false, error: "La scelta sull'ospitalità non è valida." };
   }
 

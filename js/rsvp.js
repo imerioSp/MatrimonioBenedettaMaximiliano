@@ -82,13 +82,11 @@ function initRsvpForm() {
       .filter(Boolean);
     const dietary = document.getElementById("dietary")?.value || "";
     const allergies = document.getElementById("allergies")?.value.trim() || "Nessuna";
-    const hotelEl = form.querySelector('input[name="hotel"]:checked');
-    const hotel = hotelEl ? hotelEl.value : "Non specificato";
     const notes = document.getElementById("notes")?.value.trim() || "";
     const honeypot = form.querySelector('input[name="website"]')?.value || "";
 
     const lines = [
-      "RSVP Matrimonio Imerio & Marilena (9 ottobre 2027)",
+      "RSVP Matrimonio Benedetta & Maximiliano (31 maggio 2027)",
       "--------------------------------------------------",
       `Ospite/i: ${guestName}`,
       `Presenza: ${attendance}`
@@ -99,7 +97,6 @@ function initRsvpForm() {
       lines.push(`Bambini: ${children}${ages.length ? " (" + ages.join(", ") + ")" : ""}`);
       lines.push(`Menu: ${dietary}`);
       lines.push(`Allergie/Intolleranze: ${allergies}`);
-      lines.push(`Hotel Chiostro San Francesco: ${hotel}`);
     }
 
     if (notes) {
@@ -109,7 +106,7 @@ function initRsvpForm() {
     const messageText = lines.join("\n");
 
     try {
-      localStorage.setItem("rsvp_imerio_marilena_last", messageText);
+      localStorage.setItem("rsvp_benedetta_maximiliano_last", messageText);
     } catch (err) {
       // Ignora se storage non disponibile
     }
@@ -139,7 +136,6 @@ function initRsvpForm() {
         payload.children = children;
         payload.dietary = dietary;
         payload.allergies = allergies;
-        payload.hotel = hotel;
         ageInputs.forEach((el, idx) => {
           payload["childAge_" + (idx + 1)] = el.value.trim();
         });
@@ -198,7 +194,6 @@ function initRsvpForm() {
             childrenAges: ages.join(", "),
             dietary: attending ? dietary : "-",
             allergies: attending ? allergies : "-",
-            hotel: attending ? hotel : "-",
             notes
           })
         });

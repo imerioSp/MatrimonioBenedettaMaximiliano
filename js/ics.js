@@ -67,7 +67,7 @@
       .replace(/,/g, "\\,");
   }
 
-  /** "2027-10-09T15:00:00" oppure Date -> 20271009T150000 */
+  /** "2027-05-31T11:00:00" oppure Date -> 20270531T110000 */
   function formatLocal(isoLocal) {
     const m = String(isoLocal).match(
       /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?/
@@ -178,7 +178,7 @@
     }
     const lines = [
       "BEGIN:VCALENDAR",
-      "PRODID:-//Imerio e Marilena//Matrimonio 2027//IT",
+      "PRODID:-//Benedetta e Maximiliano//Matrimonio 2027//IT",
       "VERSION:2.0",
       "CALSCALE:GREGORIAN",
       "METHOD:PUBLISH"

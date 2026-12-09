@@ -1,12 +1,15 @@
-# Matrimonio Imerio & Marilena · 9 Ottobre 2027
+# Matrimonio Benedetta & Maximiliano · 31 maggio 2027
+
+Lunedì 31 maggio 2027 alle 11:00 (Europe/Rome), Matera. Cerimonia alla Chiesa di San Pietro Caveoso, ricevimento a Villa Schiuma - Sala Ricevimenti.
 
 Struttura del Progetto
 
 ```text
-matrimonio-imerio-marilena/
+matrimonio-benedetta-maximiliano/
 ├── index.html               # Pagina principale
 ├── css/
-│   └── style.css            # Foglio di stile completo (responsive mobile e desktop)
+│   ├── style.css            # Struttura e componenti (responsive mobile e desktop)
+│   └── watercolor.css       # Tema acquerello: palette, cielo, carta, bordi morbidi
 ├── js/
 │   ├── main.js              # Countdown, mappe, tab trasporti, avvio moduli
 │   ├── rsvp.js              # Modulo RSVP (riepilogo e invio)
@@ -23,9 +26,12 @@ matrimonio-imerio-marilena/
 │   └── validate_ics.py      # Validazione con il pacchetto Python icalendar
 ├── assets/
 │   └── img/
-│       ├── logo-im.png      # Monogramma dorato IM (sfondo trasparente)
-│       ├── favicon.png      # Icona per la scheda del browser
+│       ├── logo-bm.webp/png # Acquerello della chiesa (sfondo trasparente, versioni leggere)
+│       ├── favicon.ico, favicon-32.png, apple-touch-icon.png
+│       ├── og-cover.jpg     # Anteprima WhatsApp/social (1200x630)
 │       └── README.txt       # Istruzioni per aggiungere foto personali delle location
+├── tools/
+│   └── make-logo.py         # Ritaglia il logo dalla foto del brief e crea le favicon
 ├── .nojekyll                # Disattiva Jekyll su GitHub Pages per un deploy pulito
 ├── .gitignore
 └── README.md
@@ -40,3 +46,10 @@ node tests/validate-ics.js
 cd vercel && npm ci && npm test
 ```
 
+
+## Dove cambiare le cose
+
+- **Endpoint RSVP**: `CONFIG.rsvpEndpoint` in `js/main.js` (oggi `https://matrimonio-bm-rsvp.vercel.app/api/rsvp`).
+- **Data e ora**: `CONFIG.weddingDateISO` in `js/main.js` (countdown) e `js/events-config.js` (calendario).
+- **Segnaposto**: cercare `Da completare` in `index.html` (testi evidenziati in giallo).
+- **Logo**: `python3 tools/make-logo.py foto.jpg` (richiede Pillow e numpy).

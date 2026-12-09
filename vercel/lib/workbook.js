@@ -9,7 +9,7 @@ export const COLUMNS = [
   { header: "Età bambini", key: "childrenAges", width: 28 },
   { header: "Menu", key: "dietary", width: 40 },
   { header: "Allergie/Intolleranze", key: "allergies", width: 32 },
-  { header: "Hotel Chiostro", key: "hotel", width: 48 },
+  { header: "Alloggio", key: "hotel", width: 48 },
   { header: "Note", key: "notes", width: 40 }
 ];
 
@@ -20,7 +20,7 @@ export const COLUMNS = [
  */
 export async function buildWorkbook(records) {
   const workbook = new ExcelJS.Workbook();
-  workbook.creator = "RSVP Matrimonio Imerio e Marilena";
+  workbook.creator = "RSVP Matrimonio Benedetta e Maximiliano";
   workbook.created = new Date();
 
   const sheet = workbook.addWorksheet("Conferme RSVP", {
