@@ -1,4 +1,5 @@
 import ExcelJS from "exceljs";
+import { COUPLE_NAMES } from "./constants.js";
 
 export const COLUMNS = [
   { header: "Data e ora (UTC)", key: "receivedAt", width: 24 },
@@ -9,7 +10,7 @@ export const COLUMNS = [
   { header: "Età bambini", key: "childrenAges", width: 28 },
   { header: "Menu", key: "dietary", width: 40 },
   { header: "Allergie/Intolleranze", key: "allergies", width: 32 },
-  { header: "Alloggio", key: "hotel", width: 48 },
+  { header: "Hotel Chiostro", key: "hotel", width: 48 },
   { header: "Note", key: "notes", width: 40 }
 ];
 
@@ -20,7 +21,7 @@ export const COLUMNS = [
  */
 export async function buildWorkbook(records) {
   const workbook = new ExcelJS.Workbook();
-  workbook.creator = "RSVP Matrimonio Benedetta e Maximiliano";
+  workbook.creator = `RSVP Matrimonio ${COUPLE_NAMES}`;
   workbook.created = new Date();
 
   const sheet = workbook.addWorksheet("Conferme RSVP", {

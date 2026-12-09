@@ -1,15 +1,21 @@
-import { ALLOWED_ORIGIN_DEFAULT } from "./constants.js";
+import { ALLOWED_ORIGIN } from "./constants.js";
 
+/**
+ * CORS per il modulo RSVP su GitHub Pages.
+ * È ammessa solo l'origine https://imeriosp.github.io, fissata nel codice.
+ */
 export function allowedOrigin() {
-  return process.env.ALLOWED_ORIGIN || ALLOWED_ORIGIN_DEFAULT;
+  return ALLOWED_ORIGIN;
 }
 
 export function applyCors(req, res) {
   const origin = allowedOrigin();
   const requestOrigin = req.headers.origin;
+  // Vary sempre: la risposta dipende dall'header Origin e non va messa in cache
+  // per un'origine diversa.
+  res.setHeader("Vary", "Origin");
   if (requestOrigin === origin) {
     res.setHeader("Access-Control-Allow-Origin", origin);
-    res.setHeader("Vary", "Origin");
   }
   res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");

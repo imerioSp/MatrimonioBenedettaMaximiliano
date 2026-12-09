@@ -25,6 +25,12 @@ export default async function handler(req, res) {
   applyCors(req, res);
 
   if (req.method === "OPTIONS") {
+    // Preflight: 204 solo per l'origine ammessa; le altre ricevono 403 senza
+    // header Access-Control-Allow-Origin.
+    if (!isAllowedOrigin(req)) {
+      json(res, 403, { error: "Origine non consentita." });
+      return;
+    }
     res.statusCode = 204;
     res.end();
     return;

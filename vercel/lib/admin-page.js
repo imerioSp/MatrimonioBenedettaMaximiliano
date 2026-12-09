@@ -1,3 +1,5 @@
+import { EXPORT_FILENAME } from "./constants.js";
+
 export function adminPageHtml() {
   return `<!DOCTYPE html>
 <html lang="it">
@@ -384,7 +386,7 @@ export function adminPageHtml() {
           const url = URL.createObjectURL(blob);
           const a = document.createElement("a");
           a.href = url;
-          a.download = "rsvp-matrimonio.xlsx";
+          a.download = "${EXPORT_FILENAME}";
           document.body.append(a);
           a.click();
           a.remove();
