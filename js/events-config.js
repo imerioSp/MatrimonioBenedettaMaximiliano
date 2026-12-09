@@ -2,25 +2,23 @@
  * Dati dell'evento per la sezione calendario.
  * Timezone: Europe/Rome
  *
- * L'orario di fine (16:15) non è stato indicato da Imerio: è quello
- * della cerimonia, preso dal programma (inizio della passeggiata
- * verso Palazzo Belvedere).
+ * Inizio: ore 11:00, cerimonia. L'orario di fine (12:30) è una stima di
+ * 1 ora e mezza per cerimonia e saluti: gli sposi non l'hanno indicato.
+ * Il ricevimento non ha ancora un orario: è citato solo nella descrizione.
  */
 var WEDDING_EVENTS = [
   {
     id: "matrimonio",
-    uid: "matrimonio-2027-10-09@imeriosp.github.io",
-    title: "Matrimonio di Imerio e Marilena",
-    start: "2027-10-09T14:50:00",
-    end: "2027-10-09T16:15:00",
+    uid: "matrimonio-2027-05-31@imeriosp.github.io",
+    title: "Matrimonio di Benedetta e Maximiliano",
+    start: "2027-05-31T11:00:00",
+    end: "2027-05-31T12:30:00",
     timezone: "Europe/Rome",
-    location: "Chiesa di San Francesco d'Assisi al Vomero, Via Luca Giordano, 2, 80127 Napoli",
+    location: "Chiesa di San Pietro Caveoso, Piazza San Pietro Caveoso, 1, 75100 Matera",
     description: [
-      "Cerimonia nuziale di Imerio e Marilena.",
-      "Vi chiediamo di prendere posto entro le 14:50.",
-      "Chiesa di San Francesco d'Assisi al Vomero, Via Luca Giordano, 2, 80127 Napoli.",
-      "Ricevimento a Palazzo Belvedere, Via Aniello Falcone, 122, 80127 Napoli.",
-      "Dimora storica con terrazze panoramiche sul Golfo di Napoli."
+      "Cerimonia nuziale di Benedetta e Maximiliano, lunedì 31 maggio 2027 alle 11:00.",
+      "Chiesa di San Pietro Caveoso, Piazza San Pietro Caveoso, 1, 75100 Matera.",
+      "Ricevimento a Villa Schiuma - Sala Ricevimenti, Contrada Rondinelle, 75100 Matera (orario da definire)."
     ].join("\n")
   }
 ];

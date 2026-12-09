@@ -55,6 +55,11 @@ def main() -> int:
         if src not in HTML:
             errors.append(f"Manca lo script {src}")
 
+    # Nessun riferimento rimasto al sito base (Imerio e Marilena, Napoli)
+    for word in ("Imerio", "Marilena", "Napoli", "Vomero", "Belvedere", "Chiostro", "2027-10-09"):
+        if word.lower() in HTML.lower().replace("imeriosp.github.io", ""):
+            errors.append(f"Riferimento residuo al sito base: {word}")
+
     if errors:
         print("Validazione HTML fallita:", file=sys.stderr)
         for item in errors:

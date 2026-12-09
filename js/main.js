@@ -1,14 +1,16 @@
 /**
- * Matrimonio Imerio & Marilena · 9 Ottobre 2027
+ * Matrimonio Benedetta & Maximiliano · 31 maggio 2027
  * Configurazione centrale e interazioni della pagina
  */
 const CONFIG = {
-  weddingDateISO: "2027-10-09T15:00:00+02:00",
+  // Cerimonia: lunedì 31 maggio 2027 alle 11:00, Europe/Rome (CEST, +02:00)
+  weddingDateISO: "2027-05-31T11:00:00+02:00",
   whatsappNumber: "",
   emailAddress: "",
-  // Endpoint della funzione Vercel (es. "https://PROGETTO.vercel.app/api/rsvp").
-  // Se è vuoto, il modulo resta solo locale (riepilogo da copiare), come oggi.
-  rsvpEndpoint: "https://matrimonio-rsvp.vercel.app/api/rsvp",
+  // Endpoint della funzione Vercel che riceve le conferme (RSVP).
+  // >>> DA CAMBIARE QUI se l'URL dell'API cambia. <<<
+  // Se è vuoto, il modulo resta solo locale (riepilogo da copiare).
+  rsvpEndpoint: "https://matrimonio-bm-rsvp.vercel.app/api/rsvp",
   // OPZIONALE: inserisci il tuo endpoint gratuito Formspree (es. "https://formspree.io/f/xxxxxxxx")
   // per ricevere automaticamente ogni RSVP via email oltre ai pulsanti WhatsApp/Email.
   // Usato solo se rsvpEndpoint è vuoto.
@@ -56,7 +58,7 @@ function initHeaderAndMenu() {
   }
 }
 
-/* 2. Countdown Live al 9 Ottobre 2027 ore 15:00 */
+/* 2. Countdown Live al 31 maggio 2027 ore 11:00 (Europe/Rome) */
 function initCountdown() {
   const target = new Date(CONFIG.weddingDateISO).getTime();
   const daysEl = document.getElementById("cdDays");

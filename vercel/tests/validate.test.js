@@ -83,6 +83,13 @@ describe("validateRsvp", () => {
     assert.match(validateRsvp({ ...attending, attendance: "Forse" }).error, /parteciperete/i);
   });
 
+  it("accetta una conferma senza il campo alloggio (facoltativo)", () => {
+    const { hotel, ...withoutHotel } = attending;
+    const result = validateRsvp(withoutHotel);
+    assert.equal(result.ok, true);
+    assert.equal(result.record.hotel, "");
+  });
+
   it("rifiuta adulti e bambini fuori intervallo", () => {
     assert.match(validateRsvp({ ...attending, adults: 0 }).error, /adulti/i);
     assert.match(validateRsvp({ ...attending, adults: 7 }).error, /adulti/i);
