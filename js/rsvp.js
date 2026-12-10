@@ -19,9 +19,35 @@ function initRsvpForm() {
   const btnEmail = document.getElementById("btnSendEmail");
   const btnCopy = document.getElementById("btnCopySummary");
   const submitBtn = form.querySelector('button[type="submit"]');
+  const guestNameEl = document.getElementById("guestName");
+  const nameError = document.getElementById("nomeErrore");
+  const resultTitle = resultBox ? resultBox.querySelector("h3") : null;
+  let confirmed = false;
 
   function setStatus(message) {
     if (statusEl) statusEl.textContent = message;
+  }
+
+  function showNameError(message) {
+    if (guestNameEl) guestNameEl.setAttribute("aria-invalid", "true");
+    if (nameError) {
+      nameError.textContent = message;
+      nameError.classList.remove("hidden");
+    }
+  }
+
+  function clearNameError() {
+    if (guestNameEl) guestNameEl.removeAttribute("aria-invalid");
+    if (nameError) {
+      nameError.textContent = "";
+      nameError.classList.add("hidden");
+    }
+  }
+
+  if (guestNameEl) {
+    guestNameEl.addEventListener("input", () => {
+      if (guestNameEl.value.trim()) clearNameError();
+    });
   }
 
   attendanceRadios.forEach((radio) => {
@@ -54,25 +80,34 @@ function initRsvpForm() {
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (confirmed) return;
     setStatus("");
 
-    const guestNameEl = document.getElementById("guestName");
     const guestName = guestNameEl ? guestNameEl.value.trim() : "";
     if (!guestName) {
-      setStatus("Per favore inserite nome e cognome.");
+      showNameError("Per favore inserite nome e cognome.");
       if (guestNameEl) guestNameEl.focus();
       return;
     }
+    clearNameError();
 
     const checkedAttendance = form.querySelector('input[name="attendance"]:checked');
     if (!checkedAttendance) {
       setStatus("Selezionate se parteciperete o meno.");
+      const firstRadio = form.querySelector('input[name="attendance"]');
+      if (firstRadio) firstRadio.focus();
       return;
     }
 
     const attendance = checkedAttendance.value;
     const attending = attendance.startsWith("Sì");
-    const adults = document.getElementById("adultsCount")?.value || "1";
+    const adultsEl = document.getElementById("adultsCount");
+    const adults = adultsEl ? adultsEl.value : "";
+    if (attending && !adults) {
+      setStatus("Indicate quante persone parteciperanno (adulti).");
+      if (adultsEl) adultsEl.focus();
+      return;
+    }
     const children = parseInt(childrenCount?.value, 10) || 0;
     const ageInputs = childrenAgesGrid
       ? Array.from(childrenAgesGrid.querySelectorAll("input"))
@@ -105,24 +140,36 @@ function initRsvpForm() {
 
     const messageText = lines.join("\n");
 
-    try {
-      localStorage.setItem("rsvp_benedetta_maximiliano_last", messageText);
-    } catch (err) {
-      // Ignora se storage non disponibile
-    }
-
     if (summaryPreview) summaryPreview.textContent = messageText;
-    if (btnWA && typeof CONFIG !== "undefined" && CONFIG.whatsappNumber) {
-      btnWA.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(messageText)}`;
+
+    const waNumber =
+      typeof CONFIG !== "undefined" ? String(CONFIG.whatsappNumber || "").trim() : "";
+    const emailAddress =
+      typeof CONFIG !== "undefined" ? String(CONFIG.emailAddress || "").trim() : "";
+
+    if (btnWA) {
+      if (waNumber) {
+        btnWA.href = `https://wa.me/${waNumber}?text=${encodeURIComponent(messageText)}`;
+        btnWA.classList.remove("hidden");
+      } else {
+        btnWA.classList.add("hidden");
+      }
     }
-    if (btnEmail && typeof CONFIG !== "undefined" && CONFIG.emailAddress) {
-      btnEmail.href = `mailto:${CONFIG.emailAddress}?subject=${encodeURIComponent("RSVP Matrimonio - " + guestName)}&body=${encodeURIComponent(messageText)}`;
+    if (btnEmail) {
+      if (emailAddress) {
+        btnEmail.href = `mailto:${emailAddress}?subject=${encodeURIComponent("RSVP Matrimonio - " + guestName)}&body=${encodeURIComponent(messageText)}`;
+        btnEmail.classList.remove("hidden");
+      } else {
+        btnEmail.classList.add("hidden");
+      }
     }
 
     const rsvpEndpoint =
       typeof CONFIG !== "undefined" && CONFIG.rsvpEndpoint
         ? String(CONFIG.rsvpEndpoint).trim()
         : "";
+
+    let outcome = "local";
 
     if (rsvpEndpoint) {
       const payload = {
@@ -156,29 +203,21 @@ function initRsvpForm() {
           data = {};
         }
         if (res.ok && data.ok !== false) {
+          outcome = "sent";
           setStatus(data.message || "Grazie, la vostra conferma è stata registrata.");
-          const intro = resultBox ? resultBox.querySelector(".result-intro") : null;
-          if (intro) {
-            intro.textContent =
-              "La vostra conferma è stata inviata agli sposi. Potete comunque copiare il riepilogo con il pulsante qui sotto.";
-          }
-          const badge = resultBox ? resultBox.querySelector(".result-badge") : null;
-          if (badge) badge.textContent = "✓ Conferma registrata";
         } else {
+          outcome = "failed";
           setStatus(
             data.error || "Non è stato possibile inviare la conferma. Riprovate tra poco."
           );
-          if (submitBtn) submitBtn.disabled = false;
-          return;
         }
       } catch {
+        outcome = "failed";
         setStatus(
           "Non è stato possibile inviare la conferma. Controllate la connessione e riprovate."
         );
-        if (submitBtn) submitBtn.disabled = false;
-        return;
       } finally {
-        if (submitBtn) submitBtn.disabled = false;
+        if (outcome !== "sent" && submitBtn) submitBtn.disabled = false;
       }
     } else if (typeof CONFIG !== "undefined" && CONFIG.formspreeEndpoint) {
       setStatus("Invio automatico in corso...");
@@ -197,19 +236,54 @@ function initRsvpForm() {
             notes
           })
         });
+        outcome = res.ok ? "sent" : "failed";
         setStatus(
           res.ok
             ? "Conferma registrata automaticamente! Puoi comunque inviarla anche su WhatsApp."
             : "Usa uno dei pulsanti qui sotto per inviare la conferma."
         );
       } catch {
+        outcome = "failed";
         setStatus("Usa uno dei pulsanti qui sotto per inviare la conferma.");
       }
     }
 
+    // Il riepilogo è personale: non lasciarlo nel browser dopo l'invio.
+    try {
+      localStorage.removeItem("rsvp_benedetta_maximiliano_last");
+    } catch (err) {
+      // Ignora se storage non disponibile
+    }
+
     if (resultBox) {
+      const badge = resultBox.querySelector(".result-badge");
+      const intro = resultBox.querySelector(".result-intro");
+
+      if (outcome === "failed") {
+        if (resultTitle) resultTitle.textContent = "Invio non riuscito";
+        if (badge) badge.textContent = "Da inviare a mano";
+        if (intro) {
+          intro.textContent =
+            "Il riepilogo è qui sotto: copiatelo e inviatelo agli sposi, oppure riprovate tra poco.";
+        }
+      } else if (outcome === "sent") {
+        if (resultTitle) resultTitle.textContent = "Grazie di cuore!";
+        if (badge) badge.textContent = "✓ Conferma registrata";
+        if (intro) {
+          intro.textContent =
+            "La vostra conferma è stata inviata agli sposi. Potete comunque copiare il riepilogo con il pulsante qui sotto.";
+        }
+        if (submitBtn) {
+          submitBtn.textContent = "Conferma inviata";
+          submitBtn.disabled = true;
+        }
+        confirmed = true;
+      }
+
       resultBox.classList.remove("hidden");
       resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      resultBox.setAttribute("tabindex", "-1");
+      resultBox.focus({ preventScroll: true });
     }
   });
 
@@ -226,23 +300,4 @@ function initRsvpForm() {
       }
     });
   }
-}
-
-/**
- * Accessibilità del modulo RSVP: aria-invalid sul nome mancante.
- * Listener separato e passivo: non blocca, non modifica e non invia nulla.
- */
-function initRsvpA11y() {
-  const form = document.getElementById("rsvpForm");
-  const name = document.getElementById("guestName");
-  if (!form || !name) return;
-
-  const check = () => {
-    if (name.value.trim()) name.removeAttribute("aria-invalid");
-    else name.setAttribute("aria-invalid", "true");
-  };
-  form.addEventListener("submit", check);
-  name.addEventListener("input", () => {
-    if (name.value.trim()) name.removeAttribute("aria-invalid");
-  });
 }
