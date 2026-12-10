@@ -28,6 +28,21 @@
   --border: rgba(168, 122, 42, 0.30);
   --shadow: 0 14px 34px rgba(90, 60, 25, 0.09);
   --focus-ring: 3px solid #1F4E79;
+  --link-hover: var(--wax-dark);
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Cormorant Garamond', Georgia, serif;
+  --font-ui: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --radius: 14px;
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+  --radius-organic: 22px 30px 24px 32px / 28px 22px 30px 24px;
+  --space-section: clamp(2.75rem, 6vw, 5rem);
+  --space-section-gap: clamp(1.75rem, 4vw, 3rem);
+  --media-height: clamp(200px, 26vw, 290px);
 
   /* grana della carta (rumore frattale molto leggero) */
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.33  0 0 0 0 0.18  0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.5'/%3E%3C/svg%3E");
@@ -88,9 +103,6 @@ body {
 }
 
 /* ---------- Hero: cielo acquerellato ---------- */
-.hero {
-  padding: 3.5rem 0 4.5rem;
-}
 .hero-sky {
   position: absolute;
   inset: 0 0 auto 0;
@@ -115,7 +127,7 @@ body {
 .hero-card::before {
   /* carta con bordo irregolare, stile foglio acquerello */
   inset: 0;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   background:
     var(--grain),
     linear-gradient(160deg, rgba(220, 232, 241, 0.35) 0%, transparent 30%, transparent 70%, rgba(227, 199, 155, 0.25) 100%),
@@ -128,17 +140,17 @@ body {
 .hero-card-inner {
   z-index: 1;
   border: 1px solid rgba(168, 122, 42, 0.28);
-  border-radius: 6px;
+  border-radius: var(--radius-md);
+  padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 3vw, 2rem);
 }
-.monogram-wrap { margin-bottom: 1.4rem; }
+.monogram-wrap { margin-bottom: 0.9rem; }
 .hero-logo {
-  width: min(500px, 88%);
+  width: clamp(140px, 28vw, 240px);
   filter: drop-shadow(0 8px 14px rgba(90, 60, 25, 0.16));
 }
 .eyebrow { color: var(--ink-muted); }
 .couple-names {
   font-weight: 500;
-  font-size: clamp(2.5rem, 7vw, 4.6rem);
 }
 .couple-names .amp { color: var(--gold); }
 .wedding-date { color: var(--ink); }
@@ -265,8 +277,6 @@ body {
 .footer-date { color: var(--wax-dark); }
 
 @media (max-width: 760px) {
-  .hero { padding-top: 2rem; }
-  .hero-card-inner { padding: 2.2rem 1.1rem; }
   .brand-logo { height: 34px; }
 }
 
@@ -280,7 +290,6 @@ body {
 .site-nav a { white-space: nowrap; }
 .nav-inner.container { width: min(1240px, 94%); }
 .site-nav { gap: 1.15rem; }
-.site-nav a { font-size: 0.82rem; }
 
 @media (max-width: 1240px) {
   .nav-toggle { display: flex; }
