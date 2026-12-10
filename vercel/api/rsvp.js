@@ -4,6 +4,7 @@ import { readJsonBody } from "../lib/body.js";
 import { validateRsvp } from "../lib/validate.js";
 import { checkRateLimit } from "../lib/rate-limit.js";
 import { appendSubmission } from "../lib/storage.js";
+import { sameSubmissionContent } from "../lib/records.js";
 import { exportDownloadUrl, sendNotification } from "../lib/mail.js";
 
 function json(res, status, payload) {
@@ -81,7 +82,25 @@ export default async function handler(req, res) {
   }
 
   try {
-    await appendSubmission(result.record);
+    const outcome = await appendSubmission(result.record);
+    if (outcome.duplicate) {
+      // Idempotenza: se il contenuto è identico rispondiamo come a un invio
+      // riuscito (retry, doppio click) e non mandiamo una seconda notifica.
+      if (sameSubmissionContent(outcome.existing, result.record)) {
+        json(res, 200, {
+          ok: true,
+          duplicate: true,
+          message: "La vostra conferma era già registrata. Grazie!"
+        });
+      } else {
+        json(res, 409, {
+          ok: false,
+          error:
+            "Risulta già una conferma con gli stessi dati. Per modificarla, contattate gli sposi."
+        });
+      }
+      return;
+    }
   } catch (err) {
     console.error("rsvp save failed", err && err.name);
     json(res, 500, { error: "Non è stato possibile salvare la conferma. Riprovate tra poco." });

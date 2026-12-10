@@ -1,7 +1,12 @@
 import { get, put, BlobPreconditionFailedError } from "@vercel/blob";
 import { BLOB_JSON_PATH, BLOB_XLSX_PATH } from "./constants.js";
 import { buildWorkbook } from "./workbook.js";
-import { ensureRecordIds, removeRecordById, withRecordId } from "./records.js";
+import {
+  ensureRecordIds,
+  findDuplicateSubmission,
+  removeRecordById,
+  withRecordId
+} from "./records.js";
 
 function token() {
   return process.env.BLOB_READ_WRITE_TOKEN;
@@ -76,13 +81,23 @@ async function mutateSubmissions(mutator) {
   throw lastError;
 }
 
+/**
+ * Aggiunge una conferma, salvo che ne esista già una uguale.
+ * Il controllo avviene dentro la mutazione (con etag) per non creare doppioni
+ * su invii concorrenti.
+ * @returns {Promise<{records: object[], duplicate: boolean, existing?: object}>}
+ */
 export async function appendSubmission(record) {
   const result = await mutateSubmissions((records) => {
+    const existing = findDuplicateSubmission(records, record);
+    if (existing) {
+      return { ok: true, duplicate: true, existing, records, changed: false };
+    }
     const { records: withIds } = ensureRecordIds(records);
     withIds.push(withRecordId(record));
-    return { ok: true, records: withIds, changed: true };
+    return { ok: true, duplicate: false, records: withIds, changed: true };
   });
-  return result.records;
+  return { records: result.records, duplicate: Boolean(result.duplicate), existing: result.existing };
 }
 
 export async function listSubmissions({ persistIds = true } = {}) {
