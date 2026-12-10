@@ -1,10 +1,27 @@
-const { describe, it, before, after, mock } = require('node:test');
-const assert = require('node:assert');
-const fs = require('fs').promises;
-const path = require('path');
+/**
+ * Statistiche RSVP e token di amministrazione.
+ *
+ * Versione ESM del test originale: il file usava `require` mentre i moduli
+ * del progetto sono ESM, quindi su Node 20/22+ falliva con
+ * "require is not defined in ES module scope".
+ *
+ * Nota: il test non importa `lib/storage.js` (che BackendBot rende coerente
+ * nella sua PR) perché l'aggregazione qui è verificata su un file JSON di
+ * prova, non tramite il modulo di storage.
+ */
+import { describe, it, before, after } from 'node:test';
+import assert from 'node:assert';
+import { promises as fs } from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
 
-const TEST_DATA_FILE = path.join(process.cwd(), 'data', 'rsvps.test.json');
-const ORIGINAL_DATA_FILE = path.join(process.cwd(), 'data', 'rsvps.json');
+import { verifyToken, generateToken } from '../lib/token.js';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+let tempDir = '';
+let testDataFile = '';
 
 const mockRsvps = [
   {
@@ -64,42 +81,29 @@ const mockRsvps = [
   }
 ];
 
-async function setupTestData() {
-  await fs.mkdir(path.dirname(TEST_DATA_FILE), { recursive: true });
-  await fs.writeFile(TEST_DATA_FILE, JSON.stringify(mockRsvps, null, 2), 'utf-8');
-}
-
-async function cleanupTestData() {
-  try {
-    await fs.unlink(TEST_DATA_FILE);
-  } catch {}
-}
-
-const { getAllRsvps } = require('../lib/storage.js');
-const { verifyToken, generateToken } = require('../lib/token.js');
-
-// Mock the data file path for tests
-const originalGetAllRsvps = getAllRsvps;
-
-const testGetAllRsvps = async () => {
-  const content = await fs.readFile(TEST_DATA_FILE, 'utf-8');
+async function readRsvps() {
+  const content = await fs.readFile(testDataFile, 'utf-8');
   return JSON.parse(content);
-};
+}
 
 describe('RSVP Stats Aggregation', () => {
   before(async () => {
-    await setupTestData();
-    // Monkey-patch storage for tests
-    require('../lib/storage.js').getAllRsvps = testGetAllRsvps;
+    tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'rsvp-stats-'));
+    testDataFile = path.join(tempDir, 'rsvps.test.json');
+    await fs.writeFile(testDataFile, JSON.stringify(mockRsvps, null, 2), 'utf-8');
   });
 
   after(async () => {
-    await cleanupTestData();
+    try {
+      await fs.rm(tempDir, { recursive: true, force: true });
+    } catch {
+      // ignora: la cartella temporanea viene comunque ripulita dal sistema
+    }
   });
 
   it('should aggregate stats correctly', async () => {
-    const rsvps = await testGetAllRsvps();
-    
+    const rsvps = await readRsvps();
+
     const stats = {
       confermati: 0,
       accompagnatori: 0,
@@ -199,7 +203,6 @@ describe('RSVP Stats Aggregation', () => {
   it('should reject expired token', async () => {
     const header = Buffer.from(JSON.stringify({ alg: 'HS256', typ: 'JWT' })).toString('base64url');
     const body = Buffer.from(JSON.stringify({ role: 'admin', exp: Date.now() - 1000 })).toString('base64url');
-    const crypto = require('crypto');
     const SECRET = process.env.AUTH_SECRET || 'dev-secret-change-in-production';
     const signature = crypto.createHmac('sha256', SECRET).update(`${header}.${body}`).digest('base64url');
     const expiredToken = `${header}.${body}.${signature}`;
