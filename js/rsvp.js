@@ -248,13 +248,6 @@ function initRsvpForm() {
       }
     }
 
-    // Il riepilogo è personale: non lasciarlo nel browser dopo l'invio.
-    try {
-      localStorage.removeItem("rsvp_benedetta_maximiliano_last");
-    } catch (err) {
-      // Ignora se storage non disponibile
-    }
-
     if (resultBox) {
       const badge = resultBox.querySelector(".result-badge");
       const intro = resultBox.querySelector(".result-intro");
@@ -278,6 +271,19 @@ function initRsvpForm() {
           submitBtn.disabled = true;
         }
         confirmed = true;
+        // Il riepilogo è personale: lo tolgo dal browser solo dopo un invio riuscito.
+        try {
+          localStorage.removeItem("rsvp_benedetta_maximiliano_last");
+        } catch (err) {
+          // Ignora se storage non disponibile
+        }
+      } else {
+        if (resultTitle) resultTitle.textContent = "Riepilogo pronto";
+        if (badge) badge.textContent = "Riepilogo pronto da inviare";
+        if (intro) {
+          intro.textContent =
+            "Copiate il riepilogo qui sotto e inviatelo agli sposi con WhatsApp o email.";
+        }
       }
 
       resultBox.classList.remove("hidden");
