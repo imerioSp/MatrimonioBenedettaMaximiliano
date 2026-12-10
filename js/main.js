@@ -44,16 +44,29 @@ function initHeaderAndMenu() {
   });
 
   if (toggle && nav) {
-    toggle.addEventListener("click", () => {
-      const open = nav.classList.toggle("open");
+    const isOpen = () => nav.classList.contains("open");
+
+    const setOpen = (open, restoreFocus) => {
+      nav.classList.toggle("open", open);
       toggle.setAttribute("aria-expanded", String(open));
-    });
+      toggle.setAttribute("aria-label", open ? "Chiudi menu" : "Apri menu");
+      if (!open && restoreFocus) toggle.focus();
+    };
+
+    toggle.addEventListener("click", () => setOpen(!isOpen(), false));
 
     nav.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        nav.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
-      });
+      link.addEventListener("click", () => setOpen(false, false));
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && isOpen()) setOpen(false, true);
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!isOpen()) return;
+      if (nav.contains(event.target) || toggle.contains(event.target)) return;
+      setOpen(false, false);
     });
   }
 }

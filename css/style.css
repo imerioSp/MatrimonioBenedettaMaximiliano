@@ -1473,19 +1473,11 @@ textarea:focus-visible {
   .accommodations {
     grid-template-columns: 1fr;
   }
-}us {
-    background: var(--wax-darker);
-    color: #fff;
-  }
-}
 
-.field-error {
-  display: block;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--wax-dark);
-  margin-top: 0.35s;
-}us-visible {
+  .mobile-cta:hover,
+  .mobile-cta:focus,
+  .mobile-cta:focus-visible {
+    background: var(--wax-darker);
     color: #fff;
   }
 
