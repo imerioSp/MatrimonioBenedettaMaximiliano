@@ -1,0 +1,15 @@
+{
+  "name": "matrimonio-benedetta-maximiliano-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Test di regressione del sito (HTML/RSVP) eseguiti in Node 20",
+  "scripts": {
+    "test": "node --test tests/rsvp-stats.test.mjs tests/rsvp-regression.test.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "26.1.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,27 @@
+name: Test RSVP e ESM
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  rsvp-tests:
+    name: Test ESM e regressione RSVP
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Installa le dipendenze dei test
+        run: npm install --no-audit --no-fund
+
+      - name: Test ESM (stats/token) e regressione RSVP
+        run: npm test

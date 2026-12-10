@@ -7,6 +7,9 @@ Thumbs.db
 # File ICS generati dai test
 tests/output/
 
+# Dipendenze dei test (radice)
+node_modules/
+
 # API Vercel (RSVP)
 vercel/node_modules/
 vercel/.env
