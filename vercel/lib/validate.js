@@ -10,6 +10,18 @@ function asString(value) {
   return typeof value === "string" ? value.trim() : "";
 }
 
+// Caratteri di controllo C0 (tranne tab e newline): possono finire in email o
+// Excel e sporcare subject/testo.
+const CONTROL_CHARS = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/;
+
+function hasControlChars(value) {
+  return CONTROL_CHARS.test(value);
+}
+
+// Formato volutamente semplice: serve a riconoscere l'email per la deduplica,
+// non a certificarla.
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 function isIntInRange(value, min, max) {
   const n = typeof value === "number" ? value : parseInt(String(value), 10);
   return Number.isInteger(n) && n >= min && n <= max ? n : null;
@@ -24,6 +36,10 @@ export function validateRsvp(body) {
     return { ok: false, error: "Richiesta non valida." };
   }
 
+  if (Object.keys(body).length > LIMITS.maxFields) {
+    return { ok: false, error: "Richiesta non valida." };
+  }
+
   if (asString(body[HONEYPOT_FIELD])) {
     return { ignored: true };
   }
@@ -34,6 +50,16 @@ export function validateRsvp(body) {
   }
   if (guestName.length > LIMITS.guestName) {
     return { ok: false, error: "Il nome è troppo lungo." };
+  }
+  if (hasControlChars(guestName)) {
+    return { ok: false, error: "Il nome contiene caratteri non validi." };
+  }
+
+  const email = asString(body.email).toLowerCase();
+  if (email) {
+    if (email.length > LIMITS.email || !EMAIL_PATTERN.test(email)) {
+      return { ok: false, error: "L'indirizzo email non è valido." };
+    }
   }
 
   const attendance = asString(body.attendance);
@@ -47,6 +73,7 @@ export function validateRsvp(body) {
   const record = {
     receivedAt,
     guestName,
+    email,
     attendance,
     adults: "",
     children: "",
@@ -59,6 +86,9 @@ export function validateRsvp(body) {
 
   if (record.notes.length > LIMITS.notes) {
     return { ok: false, error: "Il messaggio è troppo lungo." };
+  }
+  if (hasControlChars(record.notes)) {
+    return { ok: false, error: "Il messaggio contiene caratteri non validi." };
   }
 
   if (!attending) {
@@ -105,6 +135,9 @@ export function validateRsvp(body) {
   }
   if (ages.some((age) => age.length > LIMITS.childAge)) {
     return { ok: false, error: "Un'età dei bambini è troppo lunga." };
+  }
+  if (ages.length > LIMITS.maxChildren) {
+    return { ok: false, error: "Ci sono troppe età dei bambini." };
   }
 
   record.adults = String(adults);

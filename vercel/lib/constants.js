@@ -30,12 +30,14 @@ export const HOTEL_VALUES = [
 
 export const LIMITS = {
   guestName: 200,
+  email: 254,
   allergies: 300,
   notes: 2000,
   childAge: 50,
   maxAdults: 6,
   minAdults: 1,
   maxChildren: 4,
+  maxFields: 40,
   maxBodyBytes: 20_000
 };
 
