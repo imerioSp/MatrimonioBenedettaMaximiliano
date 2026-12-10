@@ -337,7 +337,8 @@
             <div class="form-grid">
               <div class="form-group full">
                 <label for="guestName">Nome e cognome (o famiglia) *</label>
-                <input type="text" id="guestName" name="guestName" placeholder="Es. Marco Rossi e Giulia Bianchi" required aria-describedby="formStatus" autocomplete="name" />
+                <input type="text" id="guestName" name="guestName" placeholder="Es. Marco Rossi e Giulia Bianchi" required aria-errormessage="nomeErrore" autocomplete="name" />
+                <p id="nomeErrore" class="field-error hidden"></p>
               </div>
 
               <div class="hp-field" aria-hidden="true">
@@ -349,7 +350,7 @@
                 <legend class="field-label">Parteciperete? *</legend>
                 <div class="radio-pills">
                   <label class="pill-option">
-                    <input type="radio" name="attendance" value="Sì, ci sarò" checked />
+                    <input type="radio" name="attendance" value="Sì, ci sarò" />
                     <span>Con grande gioia, ci saremo</span>
                   </label>
                   <label class="pill-option">
@@ -359,13 +360,14 @@
                 </div>
               </fieldset>
 
-              <div class="attendance-details full" id="attendanceDetails">
+              <div class="attendance-details full hidden" id="attendanceDetails">
                 <div class="form-grid">
                   <div class="form-group">
                     <label for="adultsCount">Numero adulti</label>
                     <select id="adultsCount" name="adultsCount">
+                      <option value="" selected>Quanti adulti?</option>
                       <option value="1">1 adulto</option>
-                      <option value="2" selected>2 adulti</option>
+                      <option value="2">2 adulti</option>
                       <option value="3">3 adulti</option>
                       <option value="4">4 adulti</option>
                       <option value="5">5 adulti</option>
@@ -414,7 +416,7 @@
             </div>
 
             <div class="form-submit-row">
-              <button type="submit" class="btn btn-primary btn-lg">Prepara e invia la conferma</button>
+              <button type="submit" class="btn btn-primary btn-lg">Invia la conferma</button>
               <p class="form-hint" id="formStatus" role="status" aria-live="polite"></p>
             </div>
           </form>
@@ -430,6 +432,8 @@
               <button type="button" id="btnCopySummary" class="btn btn-outline">
                 Copia testo
               </button>
+              <a id="btnSendWhatsApp" class="btn btn-whatsapp hidden" href="#" target="_blank" rel="noopener noreferrer">Invia su WhatsApp</a>
+              <a id="btnSendEmail" class="btn btn-outline hidden" href="#">Invia per email</a>
             </div>
           </div>
         </div>
