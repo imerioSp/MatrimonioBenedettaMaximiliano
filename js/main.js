@@ -26,7 +26,6 @@ document.addEventListener("DOMContentLoaded", () => {
   if (typeof initRsvpForm === "function") initRsvpForm();
   if (typeof initCalendarSection === "function") initCalendarSection();
   initMobileCta();
-  if (typeof initRsvpA11y === "function") initRsvpA11y();
   initLazyMaps();
   initFaqAccordion();
   initInfoLinks();
