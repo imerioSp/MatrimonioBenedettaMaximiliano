@@ -1,7 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { validateRsvp } from "../lib/validate.js";
-import { LIMITS, HONEYPOT_FIELD, DIETARY_VALUES } from "../lib/constants.js";
+import { LIMITS, HONEYPOT_FIELD, DIETARY_VALUES, HOTEL_VALUES, LEGACY_HOTEL_VALUES } from "../lib/constants.js";
 
 const attending = {
   guestName: "Marco Rossi",
@@ -120,6 +120,15 @@ describe("validateRsvp", () => {
       validateRsvp({ ...attending, notes: "n".repeat(LIMITS.notes + 1) }).error,
       /messaggio/i
     );
+  });
+
+  it("accetta il valore storico dell'hotel senza riproporlo", () => {
+    const legacy = LEGACY_HOTEL_VALUES[0];
+    const result = validateRsvp({ ...attending, hotel: legacy });
+    assert.equal(result.ok, true);
+    assert.equal(result.record.hotel, legacy);
+    assert.equal(HOTEL_VALUES.includes(legacy), false);
+    assert.equal(HOTEL_VALUES.some((value) => /chiostro/i.test(value)), false);
   });
 
   it("rifiuta un'età dei bambini troppo lunga", () => {
