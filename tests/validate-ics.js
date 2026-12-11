@@ -119,7 +119,7 @@ WEDDING_EVENTS.forEach((event) => {
   const expectedDescription = [
     "Cerimonia nuziale di Benedetta e Maximiliano, lunedì 31 maggio 2027 alle 11:00.",
     "Chiesa di San Pietro Caveoso, Piazza San Pietro Caveoso, 1, 75100 Matera.",
-    "Ricevimento a Villa Schiuma - Sala Ricevimenti, Contrada Rondinelle, 75100 Matera, alle 14:00."
+    "Ricevimento a Villa Schiuma - Sala Ricevimenti, Contrada Rondinelle, 75100 Matera, alle 13:30."
   ].join("\n");
   assert(event.description === expectedDescription, `${event.id}: descrizione non corrisponde`);
   assert(unfolded.includes(WeddingIcs.escapeText(expectedDescription)), `${event.id}: descrizione assente o diversa nel file ICS`);
