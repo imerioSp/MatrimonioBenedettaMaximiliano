@@ -31,7 +31,7 @@ matrimonio-benedetta-maximiliano/
 │       ├── og-cover.jpg     # Anteprima WhatsApp/social (1200x630)
 │       └── README.txt       # Istruzioni per aggiungere foto personali delle location
 ├── tools/
-│   └── make-logo.py         # Ritaglia il logo dalla foto del brief e crea le favicon
+│   └── make-logo.py         # Genera logo, favicon e anteprima social dall'acquerello
 ├── .nojekyll                # Disattiva Jekyll su GitHub Pages per un deploy pulito
 ├── .gitignore
 └── README.md
@@ -52,4 +52,4 @@ cd vercel && npm ci && npm test
 - **Endpoint RSVP**: `CONFIG.rsvpEndpoint` in `js/main.js` (oggi `https://matrimonio-bm-rsvp.vercel.app/api/rsvp`).
 - **Data e ora**: `CONFIG.weddingDateISO` in `js/main.js` (countdown) e `js/events-config.js` (calendario).
 - **Segnaposto**: cercare `Da completare` in `index.html` (testi evidenziati in giallo).
-- **Logo**: `python3 tools/make-logo.py foto.jpg` (richiede Pillow e numpy).
+- **Logo**: `python3 tools/make-logo.py acquerello.jpg` (richiede Pillow e numpy).
