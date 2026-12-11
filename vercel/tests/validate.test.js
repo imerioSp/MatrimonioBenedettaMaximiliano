@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { validateRsvp } from "../lib/validate.js";
+import { validateRecordEdit, validateRsvp } from "../lib/validate.js";
 import { LIMITS, HONEYPOT_FIELD, DIETARY_VALUES } from "../lib/constants.js";
 
 const attending = {
@@ -131,5 +131,49 @@ describe("validateRsvp", () => {
     const result = validateRsvp({ ...attending, allergies: "  " });
     assert.equal(result.ok, true);
     assert.equal(result.record.allergies, "Nessuna");
+  });
+});
+
+describe("validateRecordEdit", () => {
+  const existing = {
+    id: "r1",
+    receivedAt: "2026-12-10T10:00:00.000Z",
+    ...attending,
+    childrenAges: "4 anni"
+  };
+
+  it("applica solo i campi inviati e conserva id e data di ricezione", () => {
+    const result = validateRecordEdit(existing, {
+      notes: "Nuova nota",
+      car: "No, non sono automunito"
+    });
+    assert.equal(result.ok, true);
+    assert.equal(result.record.notes, "Nuova nota");
+    assert.equal(result.record.car, "No, non sono automunito");
+    assert.equal(result.record.guestName, existing.guestName);
+    assert.equal(result.record.id, "r1");
+    assert.equal(result.record.receivedAt, existing.receivedAt);
+  });
+
+  it("rifiuta i valori non previsti", () => {
+    assert.match(validateRecordEdit(existing, { car: "Bicicletta" }).error, /auto/i);
+    assert.match(validateRecordEdit(existing, { dietary: "Sushi" }).error, /alimentare/i);
+  });
+
+  it("ignora il campo alloggio, non più modificabile", () => {
+    const result = validateRecordEdit({ ...existing, hotel: "Vecchio hotel" }, {
+      hotel: "Nuovo hotel",
+      notes: "Nota"
+    });
+    assert.equal(result.ok, true);
+    assert.equal(result.record.notes, "Nota");
+    assert.equal("hotel" in result.record, false);
+  });
+
+  it("con l'assenza svuota i campi del ricevimento", () => {
+    const result = validateRecordEdit(existing, { attendance: "No, purtroppo non potrò" });
+    assert.equal(result.ok, true);
+    assert.equal(result.record.adults, "");
+    assert.equal(result.record.dietary, "");
   });
 });

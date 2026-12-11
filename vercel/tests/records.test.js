@@ -1,6 +1,12 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { ensureRecordIds, removeRecordById, withRecordId, hasStableId } from "../lib/records.js";
+import {
+  ensureRecordIds,
+  removeRecordById,
+  updateRecordById,
+  withRecordId,
+  hasStableId
+} from "../lib/records.js";
 
 describe("withRecordId e ensureRecordIds", () => {
   it("conserva un id già presente", () => {
@@ -60,6 +66,39 @@ describe("removeRecordById", () => {
 
   it("rifiuta un id vuoto", () => {
     const result = removeRecordById([{ id: "keep", guestName: "Anna" }], "  ");
+    assert.equal(result.ok, false);
+    assert.equal(result.reason, "invalid");
+  });
+});
+
+describe("updateRecordById", () => {
+  it("sostituisce i dati della riga indicata conservando id e data di ricezione", () => {
+    const result = updateRecordById(
+      [
+        { id: "one", receivedAt: "2026-12-10T10:00:00.000Z", guestName: "Anna", dietary: "Vegetariano" },
+        { id: "two", receivedAt: "2026-12-10T11:00:00.000Z", guestName: "Luca" }
+      ],
+      "one",
+      { guestName: "Anna Bianchi", receivedAt: "2026-12-11T09:00:00.000Z", dietary: "Vegano" }
+    );
+    assert.equal(result.ok, true);
+    assert.equal(result.records[0].guestName, "Anna Bianchi");
+    assert.equal(result.records[0].dietary, "Vegano");
+    assert.equal(result.records[0].id, "one");
+    assert.equal(result.records[0].receivedAt, "2026-12-10T10:00:00.000Z");
+    assert.equal(result.records[1].guestName, "Luca");
+  });
+
+  it("assegna gli id mancanti e segnala quando l'id non esiste", () => {
+    const result = updateRecordById([{ guestName: "Anna" }], "mancante", { guestName: "X" });
+    assert.equal(result.ok, false);
+    assert.equal(result.reason, "not_found");
+    assert.equal(result.changed, true);
+    assert.equal(hasStableId(result.records[0]), true);
+  });
+
+  it("rifiuta un id vuoto", () => {
+    const result = updateRecordById([{ id: "x" }], "  ", { guestName: "X" });
     assert.equal(result.ok, false);
     assert.equal(result.reason, "invalid");
   });

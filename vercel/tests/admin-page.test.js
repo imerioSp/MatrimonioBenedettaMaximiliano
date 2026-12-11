@@ -10,9 +10,18 @@ describe("adminPageHtml", () => {
     assert.match(html, /noindex/);
     assert.match(html, /Codice di accesso/);
     assert.match(html, /Elimina/);
+    assert.match(html, /Modifica/);
     assert.match(html, /Scarica Excel/);
     assert.match(html, /aria-live="polite"/);
     assert.match(html, /<dialog/);
+  });
+
+  it("ha la modifica per riga, la colonna Auto e la chiamata PUT", () => {
+    assert.match(html, /<th scope="col">Auto<\/th>/);
+    assert.match(html, /id="editDialog"/);
+    assert.match(html, /method: "PUT"/);
+    assert.match(html, /Sì, sono automunito/);
+    assert.doesNotMatch(html, /hotel/i);
   });
 
   it("conserva il codice in sessionStorage e non lo mette nell'URL", () => {

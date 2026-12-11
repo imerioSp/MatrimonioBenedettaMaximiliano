@@ -1,6 +1,9 @@
 import { checkRateLimit } from "../lib/rate-limit.js";
 import { bearerToken, exportTokenValid, isAdminSameOrigin } from "../lib/auth.js";
-import { deleteSubmission, listSubmissions } from "../lib/storage.js";
+import { readJsonBody } from "../lib/body.js";
+import { LIMITS } from "../lib/constants.js";
+import { validateRecordEdit } from "../lib/validate.js";
+import { deleteSubmission, listSubmissions, updateSubmission } from "../lib/storage.js";
 
 function noStore(res) {
   res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate");
@@ -21,9 +24,25 @@ function unauthorized(res) {
   json(res, 401, { error: "Accesso non autorizzato." });
 }
 
+async function readEdit(req) {
+  let body;
+  try {
+    body = await readJsonBody(req, LIMITS.maxBodyBytes);
+  } catch (err) {
+    if (err && err.code === "PAYLOAD_TOO_LARGE") {
+      return { ok: false, status: 413, error: "Richiesta troppo grande." };
+    }
+    return { ok: false, status: 400, error: "Dati non validi." };
+  }
+  if (body == null || typeof body !== "object" || Array.isArray(body)) {
+    return { ok: false, status: 400, error: "Dati non validi." };
+  }
+  return { ok: true, body };
+}
+
 export default async function handler(req, res) {
-  if (req.method !== "GET" && req.method !== "DELETE") {
-    res.setHeader("Allow", "GET, DELETE");
+  if (req.method !== "GET" && req.method !== "PUT" && req.method !== "DELETE") {
+    res.setHeader("Allow", "GET, PUT, DELETE");
     json(res, 405, { error: "Metodo non consentito." });
     return;
   }
@@ -66,6 +85,37 @@ export default async function handler(req, res) {
   const id = url.searchParams.get("id") || "";
   if (!id.trim()) {
     json(res, 400, { error: "Manca l'identificativo della conferma." });
+    return;
+  }
+
+  if (req.method === "PUT") {
+    const edit = await readEdit(req);
+    if (!edit.ok) {
+      json(res, edit.status, { error: edit.error });
+      return;
+    }
+    try {
+      const records = await listSubmissions({ persistIds: true });
+      const existing = records.find((record) => record.id === id.trim());
+      if (!existing) {
+        json(res, 404, { error: "Conferma non trovata." });
+        return;
+      }
+      const validated = validateRecordEdit(existing, edit.body);
+      if (!validated.ok) {
+        json(res, 400, { error: validated.error || "Dati non validi." });
+        return;
+      }
+      const result = await updateSubmission(id, validated.record);
+      if (!result.ok) {
+        json(res, 404, { error: "Conferma non trovata." });
+        return;
+      }
+      json(res, 200, { ok: true, message: "Conferma aggiornata.", records: result.records });
+    } catch (err) {
+      console.error("rsvp admin update failed", err && err.name);
+      json(res, 500, { error: "Non è stato possibile aggiornare la conferma. Riprovate tra poco." });
+    }
     return;
   }
 

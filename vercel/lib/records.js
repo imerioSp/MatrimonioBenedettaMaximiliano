@@ -112,6 +112,33 @@ export function ensureRecordIds(records) {
 }
 
 /**
+ * Sostituisce i dati della conferma con l'id indicato.
+ * L'id e la data di ricezione originali restano quelli della conferma esistente.
+ * @returns {{ok:true, records:object[], record:object, changed:boolean} |
+ *   {ok:false, reason:string, records:object[], changed:boolean}}
+ */
+export function updateRecordById(records, id, next) {
+  const wanted = typeof id === "string" ? id.trim() : "";
+  if (!wanted) {
+    return { ok: false, reason: "invalid", records, changed: false };
+  }
+  const { records: withIds, changed } = ensureRecordIds(records);
+  const index = withIds.findIndex((record) => record.id === wanted);
+  if (index === -1) {
+    return { ok: false, reason: "not_found", records: withIds, changed };
+  }
+  const current = withIds[index];
+  const updated = {
+    ...next,
+    id: current.id,
+    receivedAt: current.receivedAt || next.receivedAt
+  };
+  const copy = withIds.slice();
+  copy[index] = updated;
+  return { ok: true, records: copy, record: updated, changed: true };
+}
+
+/**
  * Rimuove la conferma con l'id indicato. Restituisce notFound se l'id non c'è.
  */
 export function removeRecordById(records, id) {

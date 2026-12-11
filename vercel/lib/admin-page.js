@@ -1,6 +1,16 @@
-import { EXPORT_FILENAME } from "./constants.js";
+import {
+  ATTENDANCE_VALUES,
+  CAR_VALUES,
+  DIETARY_VALUES,
+  EXPORT_FILENAME
+} from "./constants.js";
 
 export function adminPageHtml() {
+  const optionValues = JSON.stringify({
+    attendance: ATTENDANCE_VALUES,
+    dietary: DIETARY_VALUES,
+    car: CAR_VALUES
+  });
   return `<!DOCTYPE html>
 <html lang="it">
 <head>
@@ -114,6 +124,31 @@ export function adminPageHtml() {
     dialog::backdrop { background: rgba(40, 28, 24, 0.45); }
     dialog h2 { margin: 0 0 0.5rem; font-size: 1.2rem; }
     dialog p { margin: 0 0 1rem; color: var(--muted); }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem 1rem;
+    }
+    .field { min-width: 0; }
+    .field-wide { grid-column: 1 / -1; }
+    .field label { font-size: 0.9rem; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 0.55rem 0.6rem;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font: inherit;
+      background: #fff;
+      color: var(--ink);
+    }
+    .field textarea { resize: vertical; }
+    .hint { font-size: 0.85rem; color: var(--muted); margin: 0.7rem 0 0; }
+    #editDialog { max-width: 40rem; }
+    td.actions { white-space: nowrap; }
+    td.actions button + button { margin-left: 0.4rem; }
+    @media (max-width: 620px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
     .sr-only {
       position: absolute;
       width: 1px; height: 1px;
@@ -127,7 +162,7 @@ export function adminPageHtml() {
   <div class="wrap">
     <header>
       <h1>Conferme RSVP</h1>
-      <p class="lead">Area riservata per consultare, scaricare ed eliminare le conferme del matrimonio. Il codice di accesso resta solo su questo dispositivo, per la durata della sessione.</p>
+      <p class="lead">Area riservata per consultare, modificare, scaricare ed eliminare le conferme del matrimonio. Il codice di accesso resta solo su questo dispositivo, per la durata della sessione.</p>
     </header>
 
     <section class="card" id="loginCard">
@@ -162,6 +197,7 @@ export function adminPageHtml() {
               <th scope="col">Età bambini</th>
               <th scope="col">Menu</th>
               <th scope="col">Allergie</th>
+              <th scope="col">Auto</th>
               <th scope="col">Note</th>
               <th scope="col">Azioni</th>
             </tr>
@@ -181,6 +217,61 @@ export function adminPageHtml() {
     </div>
   </dialog>
 
+  <dialog id="editDialog" aria-labelledby="editTitle">
+    <h2 id="editTitle">Modifica la conferma</h2>
+    <form id="editForm">
+      <input type="hidden" id="editId" />
+      <div class="form-grid">
+        <div class="field">
+          <label for="editGuestName">Nome</label>
+          <input id="editGuestName" name="guestName" type="text" maxlength="200" required />
+        </div>
+        <div class="field">
+          <label for="editEmail">Email</label>
+          <input id="editEmail" name="email" type="email" maxlength="254" />
+        </div>
+        <div class="field">
+          <label for="editAttendance">Presenza</label>
+          <select id="editAttendance" name="attendance"></select>
+        </div>
+        <div class="field">
+          <label for="editAdults">Adulti</label>
+          <input id="editAdults" name="adults" type="number" min="1" max="6" inputmode="numeric" />
+        </div>
+        <div class="field">
+          <label for="editChildren">Bambini</label>
+          <input id="editChildren" name="children" type="number" min="0" max="4" inputmode="numeric" />
+        </div>
+        <div class="field">
+          <label for="editChildrenAges">Età bambini</label>
+          <input id="editChildrenAges" name="childrenAges" type="text" maxlength="300" placeholder="Es. 4 anni, 8 anni" />
+        </div>
+        <div class="field">
+          <label for="editDietary">Menu</label>
+          <select id="editDietary" name="dietary"></select>
+        </div>
+        <div class="field">
+          <label for="editAllergies">Allergie o intolleranze</label>
+          <input id="editAllergies" name="allergies" type="text" maxlength="300" />
+        </div>
+        <div class="field">
+          <label for="editCar">Auto</label>
+          <select id="editCar" name="car"></select>
+        </div>
+        <div class="field field-wide">
+          <label for="editNotes">Note</label>
+          <textarea id="editNotes" name="notes" rows="3" maxlength="2000"></textarea>
+        </div>
+      </div>
+      <p class="hint">Con «No, purtroppo non potrò» i campi del ricevimento vengono svuotati al salvataggio.</p>
+      <p class="status" id="editStatus" role="status" aria-live="polite"></p>
+      <div class="row-actions">
+        <button type="submit" id="editSave">Salva modifiche</button>
+        <button type="button" class="btn-outline" id="editCancel">Annulla</button>
+      </div>
+    </form>
+  </dialog>
+
   <script>
     (function () {
       const STORAGE_KEY = "rsvp_admin_token";
@@ -194,6 +285,22 @@ export function adminPageHtml() {
       const countLabel = document.getElementById("countLabel");
       const dialog = document.getElementById("confirmDialog");
       const confirmText = document.getElementById("confirmText");
+      const OPTIONS = ${optionValues};
+      const editDialog = document.getElementById("editDialog");
+      const editForm = document.getElementById("editForm");
+      const editId = document.getElementById("editId");
+      const editGuestName = document.getElementById("editGuestName");
+      const editEmail = document.getElementById("editEmail");
+      const editAttendance = document.getElementById("editAttendance");
+      const editAdults = document.getElementById("editAdults");
+      const editChildren = document.getElementById("editChildren");
+      const editChildrenAges = document.getElementById("editChildrenAges");
+      const editDietary = document.getElementById("editDietary");
+      const editAllergies = document.getElementById("editAllergies");
+      const editCar = document.getElementById("editCar");
+      const editNotes = document.getElementById("editNotes");
+      const editStatus = document.getElementById("editStatus");
+      const editSave = document.getElementById("editSave");
       let pendingDeleteId = "";
       let pendingDeleteName = "";
 
@@ -229,6 +336,22 @@ export function adminPageHtml() {
         const td = document.createElement("td");
         td.textContent = value || "—";
         return td;
+      }
+
+      function fillSelect(select, values, allowEmpty) {
+        select.replaceChildren();
+        if (allowEmpty) {
+          const empty = document.createElement("option");
+          empty.value = "";
+          empty.textContent = "—";
+          select.append(empty);
+        }
+        for (const value of values) {
+          const option = document.createElement("option");
+          option.value = value;
+          option.textContent = value;
+          select.append(option);
+        }
       }
 
       async function api(url, options) {
@@ -267,12 +390,23 @@ export function adminPageHtml() {
             textCell(record.children),
             textCell(record.childrenAges),
             textCell(record.dietary),
-            textCell(record.allergies)
+            textCell(record.allergies),
+            textCell(record.car)
           );
           const notes = textCell(record.notes);
           notes.className = "notes";
           tr.append(notes);
           const actions = document.createElement("td");
+          actions.className = "actions";
+          const edit = document.createElement("button");
+          edit.type = "button";
+          edit.className = "btn-outline";
+          edit.textContent = "Modifica";
+          edit.disabled = !record.id;
+          edit.setAttribute("aria-label", "Modifica la conferma di " + (record.guestName || "questo ospite"));
+          edit.addEventListener("click", function () {
+            openEdit(record);
+          });
           const del = document.createElement("button");
           del.type = "button";
           del.className = "btn-danger";
@@ -287,10 +421,27 @@ export function adminPageHtml() {
               removePending();
             }
           });
-          actions.append(del);
+          actions.append(edit, del);
           tr.append(actions);
           rows.append(tr);
         }
+      }
+
+      function openEdit(record) {
+        editId.value = record.id || "";
+        editGuestName.value = record.guestName || "";
+        editEmail.value = record.email || "";
+        editAttendance.value = record.attendance || "";
+        editAdults.value = record.adults || "";
+        editChildren.value = record.children || "";
+        editChildrenAges.value = record.childrenAges || "";
+        editDietary.value = record.dietary || "";
+        editAllergies.value = record.allergies === "Nessuna" ? "" : (record.allergies || "");
+        editCar.value = record.car || "";
+        editNotes.value = record.notes || "";
+        setStatus(editStatus, "", null);
+        if (typeof editDialog.showModal === "function") editDialog.showModal();
+        editGuestName.focus();
       }
 
       async function loadList() {
@@ -327,6 +478,56 @@ export function adminPageHtml() {
         }
         render(data.records || []);
         setStatus(panelStatus, "Conferma eliminata.", "ok");
+      }
+
+      async function saveEdit(event) {
+        event.preventDefault();
+        const id = editId.value;
+        if (!id) return;
+        const payload = {
+          guestName: editGuestName.value.trim(),
+          email: editEmail.value.trim(),
+          attendance: editAttendance.value,
+          adults: editAdults.value === "" ? "" : Number(editAdults.value),
+          children: editChildren.value === "" ? "" : Number(editChildren.value),
+          childrenAges: editChildrenAges.value.trim(),
+          dietary: editDietary.value,
+          allergies: editAllergies.value.trim(),
+          car: editCar.value,
+          notes: editNotes.value.trim()
+        };
+        setStatus(editStatus, "Salvataggio in corso...", null);
+        editSave.disabled = true;
+        let res;
+        try {
+          res = await api("/api/rsvp-admin?id=" + encodeURIComponent(id), {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+        } catch {
+          editSave.disabled = false;
+          setStatus(editStatus, "Modifica non riuscita. Riprovate.", "error");
+          return;
+        }
+        editSave.disabled = false;
+        let data = {};
+        try { data = await res.json(); } catch { data = {}; }
+        if (res.status === 401) {
+          clearToken();
+          editDialog.close();
+          showPanel(false);
+          setStatus(loginStatus, "Codice non valido o scaduto. Inseritelo di nuovo.", "error");
+          accessCode.focus();
+          return;
+        }
+        if (!res.ok) {
+          setStatus(editStatus, data.error || "Modifica non riuscita.", "error");
+          return;
+        }
+        render(data.records || []);
+        editDialog.close();
+        setStatus(panelStatus, "Conferma aggiornata.", "ok");
       }
 
       loginForm.addEventListener("submit", async function (event) {
@@ -402,6 +603,14 @@ export function adminPageHtml() {
       document.getElementById("confirmDelete").addEventListener("click", function () {
         if (dialog.open) dialog.close();
         removePending();
+      });
+
+      fillSelect(editAttendance, OPTIONS.attendance, false);
+      fillSelect(editDietary, OPTIONS.dietary, true);
+      fillSelect(editCar, OPTIONS.car, true);
+      editForm.addEventListener("submit", saveEdit);
+      document.getElementById("editCancel").addEventListener("click", function () {
+        if (editDialog.open) editDialog.close();
       });
 
       if (token()) {
