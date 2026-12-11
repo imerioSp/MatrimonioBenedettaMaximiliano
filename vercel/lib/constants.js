@@ -23,18 +23,6 @@ export const DIETARY_VALUES = [
   "Specifica nelle note nel caso siate più persone con menù differenti (es. 1 vegetariano, 1 normale)"
 ];
 
-export const HOTEL_VALUES = [
-  "No, non occorre l'hotel",
-  "Sì, desidero soggiornare in hotel (8–10 Ottobre)",
-  "Sì, solo una notte (specifico nelle note)"
-];
-
-// Valore usato dalle conferme più vecchie: resta accettato per non perdere
-// dati, ma non viene più proposto tra le scelte.
-export const LEGACY_HOTEL_VALUES = [
-  "Sì, desidero soggiornare al Chiostro (8–10 Ottobre)"
-];
-
 // Auto: domanda facoltativa del modulo RSVP.
 export const CAR_VALUES = ["Sì, sono automunito", "No, non sono automunito"];
 

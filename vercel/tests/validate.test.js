@@ -1,7 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { validateRsvp } from "../lib/validate.js";
-import { LIMITS, HONEYPOT_FIELD, DIETARY_VALUES, HOTEL_VALUES, LEGACY_HOTEL_VALUES } from "../lib/constants.js";
+import { LIMITS, HONEYPOT_FIELD, DIETARY_VALUES } from "../lib/constants.js";
 
 const attending = {
   guestName: "Marco Rossi",
@@ -11,7 +11,6 @@ const attending = {
   childAge_1: "4 anni",
   dietary: "Vegetariano",
   allergies: "lattosio",
-  hotel: "No, non occorre l'hotel",
   car: "Sì, sono automunito",
   notes: "Arriviamo venerdì"
 };
@@ -85,11 +84,10 @@ describe("validateRsvp", () => {
     assert.match(validateRsvp({ ...attending, attendance: "Forse" }).error, /parteciperete/i);
   });
 
-  it("accetta una conferma senza il campo alloggio (facoltativo)", () => {
-    const { hotel, ...withoutHotel } = attending;
-    const result = validateRsvp(withoutHotel);
+  it("ignora il campo alloggio, non più gestito", () => {
+    const result = validateRsvp({ ...attending, hotel: "Qualsiasi hotel" });
     assert.equal(result.ok, true);
-    assert.equal(result.record.hotel, "");
+    assert.equal("hotel" in result.record, false);
   });
 
   it("rifiuta adulti e bambini fuori intervallo", () => {
@@ -108,9 +106,8 @@ describe("validateRsvp", () => {
     assert.ok(DIETARY_VALUES.includes("No pesce"));
   });
 
-  it("rifiuta menu, hotel, allergie e note non validi", () => {
+  it("rifiuta menu, allergie e note non validi", () => {
     assert.match(validateRsvp({ ...attending, dietary: "Sushi" }).error, /alimentare/i);
-    assert.match(validateRsvp({ ...attending, hotel: "Albergo a caso" }).error, /ospitalità/i);
     assert.match(validateRsvp({ ...attending, car: "Bicicletta" }).error, /auto/i);
     assert.match(
       validateRsvp({ ...attending, allergies: "x".repeat(LIMITS.allergies + 1) }).error,
@@ -120,15 +117,6 @@ describe("validateRsvp", () => {
       validateRsvp({ ...attending, notes: "n".repeat(LIMITS.notes + 1) }).error,
       /messaggio/i
     );
-  });
-
-  it("accetta il valore storico dell'hotel senza riproporlo", () => {
-    const legacy = LEGACY_HOTEL_VALUES[0];
-    const result = validateRsvp({ ...attending, hotel: legacy });
-    assert.equal(result.ok, true);
-    assert.equal(result.record.hotel, legacy);
-    assert.equal(HOTEL_VALUES.includes(legacy), false);
-    assert.equal(HOTEL_VALUES.some((value) => /chiostro/i.test(value)), false);
   });
 
   it("rifiuta un'età dei bambini troppo lunga", () => {

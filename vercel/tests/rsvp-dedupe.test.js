@@ -19,7 +19,6 @@ function record(extra = {}) {
     childrenAges: "",
     dietary: "Vegetariano",
     allergies: "Nessuna",
-    hotel: "",
     car: "Sì, sono automunito",
     notes: "",
     ...extra

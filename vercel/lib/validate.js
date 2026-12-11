@@ -2,8 +2,6 @@ import {
   ATTENDANCE_VALUES,
   CAR_VALUES,
   DIETARY_VALUES,
-  HOTEL_VALUES,
-  LEGACY_HOTEL_VALUES,
   LIMITS,
   HONEYPOT_FIELD
 } from "./constants.js";
@@ -82,7 +80,6 @@ export function validateRsvp(body) {
     childrenAges: "",
     dietary: "",
     allergies: "",
-    hotel: "",
     car: "",
     notes: asString(body.notes)
   };
@@ -118,13 +115,6 @@ export function validateRsvp(body) {
     return { ok: false, error: "Il campo allergie è troppo lungo." };
   }
 
-  // Alloggio: il sito di Benedetta e Maximiliano non chiede più l'hotel, quindi
-  // il campo è facoltativo; se presente deve restare uno dei valori noti.
-  const hotel = asString(body.hotel);
-  if (hotel && !HOTEL_VALUES.includes(hotel) && !LEGACY_HOTEL_VALUES.includes(hotel)) {
-    return { ok: false, error: "La scelta sull'ospitalità non è valida." };
-  }
-
   let ages = [];
   if (Array.isArray(body.childrenAges)) {
     ages = body.childrenAges.map((item) => asString(item)).filter(Boolean);
@@ -155,7 +145,6 @@ export function validateRsvp(body) {
   record.childrenAges = ages.join(", ");
   record.dietary = dietary;
   record.allergies = allergies;
-  record.hotel = hotel;
   record.car = car;
 
   return { ok: true, record };
