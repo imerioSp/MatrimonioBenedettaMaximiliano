@@ -60,6 +60,26 @@ function initRsvpForm() {
     });
   });
 
+  const adultsCountEl = document.getElementById("adultsCount");
+  const mixedMenuHint = document.getElementById("mixedMenuHint");
+
+  function updateMixedMenuHint() {
+    if (!mixedMenuHint) return;
+    const adults = parseInt(adultsCountEl?.value, 10) || 0;
+    if (adults > 1) {
+      mixedMenuHint.textContent = `Avete indicato ${adults} adulti: se hanno menu diversi, scegliete «Specifica nelle note» e scrivete chi mangia cosa.`;
+      mixedMenuHint.classList.remove("hidden");
+    } else {
+      mixedMenuHint.textContent = "";
+      mixedMenuHint.classList.add("hidden");
+    }
+  }
+
+  if (adultsCountEl) {
+    adultsCountEl.addEventListener("change", updateMixedMenuHint);
+    updateMixedMenuHint();
+  }
+
   if (childrenCount && childrenAgesGrid && childrenAgesWrap) {
     childrenCount.addEventListener("change", () => {
       const count = parseInt(childrenCount.value, 10) || 0;
