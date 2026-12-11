@@ -19,7 +19,8 @@ export const DIETARY_VALUES = [
   "Vegetariano",
   "Vegano",
   "Senza glutine (celiachia)",
-  "Misto nel gruppo (specifico nelle note)"
+  "No pesce",
+  "Specifica nelle note nel caso siate più persone con menù differenti (es. 1 vegetariano, 1 normale)"
 ];
 
 export const HOTEL_VALUES = [

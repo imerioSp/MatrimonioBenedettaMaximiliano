@@ -1,7 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { validateRsvp } from "../lib/validate.js";
-import { LIMITS, HONEYPOT_FIELD } from "../lib/constants.js";
+import { LIMITS, HONEYPOT_FIELD, DIETARY_VALUES } from "../lib/constants.js";
 
 const attending = {
   guestName: "Marco Rossi",
@@ -95,6 +95,15 @@ describe("validateRsvp", () => {
     assert.match(validateRsvp({ ...attending, adults: 7 }).error, /adulti/i);
     assert.match(validateRsvp({ ...attending, children: -1 }).error, /bambini/i);
     assert.match(validateRsvp({ ...attending, children: 5 }).error, /bambini/i);
+  });
+
+  it("accetta tutti i menu previsti, incluso No pesce", () => {
+    for (const dietary of DIETARY_VALUES) {
+      const result = validateRsvp({ ...attending, dietary });
+      assert.equal(result.ok, true, `menu rifiutato: ${dietary}`);
+      assert.equal(result.record.dietary, dietary);
+    }
+    assert.ok(DIETARY_VALUES.includes("No pesce"));
   });
 
   it("rifiuta menu, hotel, allergie e note non validi", () => {
