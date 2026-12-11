@@ -3,6 +3,7 @@ import {
   CAR_VALUES,
   DIETARY_VALUES,
   HOTEL_VALUES,
+  LEGACY_HOTEL_VALUES,
   LIMITS,
   HONEYPOT_FIELD
 } from "./constants.js";
@@ -120,7 +121,7 @@ export function validateRsvp(body) {
   // Alloggio: il sito di Benedetta e Maximiliano non chiede più l'hotel, quindi
   // il campo è facoltativo; se presente deve restare uno dei valori noti.
   const hotel = asString(body.hotel);
-  if (hotel && !HOTEL_VALUES.includes(hotel)) {
+  if (hotel && !HOTEL_VALUES.includes(hotel) && !LEGACY_HOTEL_VALUES.includes(hotel)) {
     return { ok: false, error: "La scelta sull'ospitalità non è valida." };
   }
 

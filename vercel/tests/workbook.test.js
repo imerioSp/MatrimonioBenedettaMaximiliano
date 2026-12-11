@@ -56,6 +56,10 @@ describe("buildWorkbook", () => {
     assert.equal(sheet.getRow(3).getCell(3).value, "No, purtroppo non potrò");
   });
 
+  it("non espone più il nome dell'hotel Chiostro nelle intestazioni", () => {
+    assert.equal(COLUMNS.some((col) => /chiostro/i.test(col.header)), false);
+  });
+
   it("genera un foglio vuoto con sola intestazione", async () => {
     const buffer = await buildWorkbook([]);
     const workbook = new ExcelJS.Workbook();
