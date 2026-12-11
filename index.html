@@ -372,7 +372,7 @@
 
                   <div class="form-group">
                     <label for="dietary">Preferenze alimentari</label>
-                    <select id="dietary" name="dietary">
+                    <select id="dietary" name="dietary" aria-describedby="dietaryHelp">
                       <option value="Menu classico (nessuna esigenza particolare)">Menu classico</option>
                       <option value="Vegetariano">Vegetariano</option>
                       <option value="Vegano">Vegano</option>
@@ -380,6 +380,10 @@
                       <option value="No pesce">No pesce</option>
                       <option value="Specifica nelle note nel caso siate più persone con menù differenti (es. 1 vegetariano, 1 normale)">Specifica nelle note nel caso siate più persone con menù differenti (es. 1 vegetariano, 1 normale)</option>
                     </select>
+                    <p class="form-hint" id="dietaryHelp">
+                      Il menu scelto vale per tutti gli adulti indicati. Se avete esigenze diverse, scegliete «Specifica nelle note» e scrivete chi mangia cosa.
+                    </p>
+                    <p class="form-hint hidden" id="mixedMenuHint" role="status" aria-live="polite"></p>
                   </div>
 
                   <div class="form-group">
