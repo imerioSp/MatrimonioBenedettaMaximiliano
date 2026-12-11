@@ -89,7 +89,7 @@ body {
   border-bottom: 1px solid rgba(168, 122, 42, 0.25);
 }
 .brand-logo {
-  height: 40px;
+  height: 46px;
   width: auto;
   border-radius: 4px;
 }
@@ -145,7 +145,7 @@ body {
 }
 .monogram-wrap { margin-bottom: 0.9rem; }
 .hero-logo {
-  width: clamp(140px, 28vw, 240px);
+  width: clamp(180px, 42vw, 340px);
   filter: drop-shadow(0 8px 14px rgba(90, 60, 25, 0.16));
 }
 .eyebrow { color: var(--ink-muted); }
@@ -277,7 +277,7 @@ body {
 .footer-date { color: var(--wax-dark); }
 
 @media (max-width: 760px) {
-  .brand-logo { height: 34px; }
+  .brand-logo { height: 38px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

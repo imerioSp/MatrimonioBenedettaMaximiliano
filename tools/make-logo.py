@@ -58,11 +58,11 @@ if len(sys.argv) > 2:
     logo.save(sys.argv[2], optimize=True)
 
 web = logo.copy()
-web.thumbnail((640, 640), Image.LANCZOS)
+web.thumbnail((1280, 1280), Image.LANCZOS)
 web.save(out / "logo-bm.webp", quality=82, method=6)
 # Fallback PNG leggero (palette a 256 colori con trasparenza)
 png = logo.copy()
-png.thumbnail((480, 480), Image.LANCZOS)
+png.thumbnail((960, 960), Image.LANCZOS)
 png.quantize(colors=256, method=Image.Quantize.FASTOCTREE).save(out / "logo-bm.png", optimize=True)
 
 # Favicon: quadrato avorio con la chiesa centrata (alla scala piccola la
