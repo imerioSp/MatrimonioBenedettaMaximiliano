@@ -4,7 +4,7 @@
  *
  * Inizio: ore 11:00, cerimonia. L'orario di fine (12:30) è una stima di
  * 1 ora e mezza per cerimonia e saluti: gli sposi non l'hanno indicato.
- * Il ricevimento inizia alle 14:00: è citato nella descrizione.
+ * Il ricevimento inizia alle 13:30: è citato nella descrizione.
  */
 var WEDDING_EVENTS = [
   {
@@ -18,7 +18,7 @@ var WEDDING_EVENTS = [
     description: [
       "Cerimonia nuziale di Benedetta e Maximiliano, lunedì 31 maggio 2027 alle 11:00.",
       "Chiesa di San Pietro Caveoso, Piazza San Pietro Caveoso, 1, 75100 Matera.",
-      "Ricevimento a Villa Schiuma - Sala Ricevimenti, Contrada Rondinelle, 75100 Matera, alle 14:00."
+      "Ricevimento a Villa Schiuma - Sala Ricevimenti, Contrada Rondinelle, 75100 Matera, alle 13:30."
     ].join("\n")
   }
 ];
