@@ -20,6 +20,7 @@ function record(extra = {}) {
     dietary: "Vegetariano",
     allergies: "Nessuna",
     hotel: "",
+    car: "Sì, sono automunito",
     notes: "",
     ...extra
   };
@@ -84,5 +85,6 @@ describe("sameSubmissionContent", () => {
     const b = record({ id: "2", receivedAt: "2026-12-10T12:30:00.000Z" });
     assert.equal(sameSubmissionContent(a, b), true);
     assert.equal(sameSubmissionContent(a, { ...b, notes: "Cambio idea" }), false);
+    assert.equal(sameSubmissionContent(a, { ...b, car: "No, non sono automunito" }), false);
   });
 });

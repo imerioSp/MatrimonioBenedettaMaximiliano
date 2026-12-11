@@ -12,6 +12,7 @@ const attending = {
   dietary: "Vegetariano",
   allergies: "lattosio",
   hotel: "No, non occorre l'hotel",
+  car: "Sì, sono automunito",
   notes: "Arriviamo venerdì"
 };
 
@@ -25,6 +26,7 @@ describe("validateRsvp", () => {
     assert.equal(result.record.childrenAges, "4 anni");
     assert.equal(result.record.dietary, "Vegetariano");
     assert.equal(result.record.allergies, "lattosio");
+    assert.equal(result.record.car, "Sì, sono automunito");
     assert.ok(result.record.receivedAt);
   });
 
@@ -109,6 +111,7 @@ describe("validateRsvp", () => {
   it("rifiuta menu, hotel, allergie e note non validi", () => {
     assert.match(validateRsvp({ ...attending, dietary: "Sushi" }).error, /alimentare/i);
     assert.match(validateRsvp({ ...attending, hotel: "Albergo a caso" }).error, /ospitalità/i);
+    assert.match(validateRsvp({ ...attending, car: "Bicicletta" }).error, /auto/i);
     assert.match(
       validateRsvp({ ...attending, allergies: "x".repeat(LIMITS.allergies + 1) }).error,
       /allergie/i

@@ -29,6 +29,9 @@ export const HOTEL_VALUES = [
   "Sì, solo una notte (specifico nelle note)"
 ];
 
+// Auto: domanda facoltativa del modulo RSVP.
+export const CAR_VALUES = ["Sì, sono automunito", "No, non sono automunito"];
+
 export const LIMITS = {
   guestName: 200,
   email: 254,
