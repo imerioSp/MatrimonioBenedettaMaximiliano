@@ -1250,6 +1250,20 @@ input:focus, select:focus, textarea:focus {
   margin: 0 auto;
 }
 
+.hero-story p {
+  margin: 0 0 0.65em;
+}
+
+.hero-story p:last-child {
+  margin-bottom: 0;
+}
+
+.hero-story .hero-signature {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--wax-dark);
+}
+
 /* Segnaposti da compilare (ben visibili finché gli sposi non forniscono i dati) */
 .placeholder {
   background: #FFF1A8;

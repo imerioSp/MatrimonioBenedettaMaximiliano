@@ -68,6 +68,7 @@ const COMPARED_FIELDS = [
   "dietary",
   "allergies",
   "hotel",
+  "car",
   "notes"
 ];
 

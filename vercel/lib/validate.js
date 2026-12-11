@@ -1,5 +1,6 @@
 import {
   ATTENDANCE_VALUES,
+  CAR_VALUES,
   DIETARY_VALUES,
   HOTEL_VALUES,
   LIMITS,
@@ -81,6 +82,7 @@ export function validateRsvp(body) {
     dietary: "",
     allergies: "",
     hotel: "",
+    car: "",
     notes: asString(body.notes)
   };
 
@@ -140,12 +142,20 @@ export function validateRsvp(body) {
     return { ok: false, error: "Ci sono troppe età dei bambini." };
   }
 
+  // Auto: domanda facoltativa del modulo; se presente deve essere una delle
+  // risposte previste.
+  const car = asString(body.car);
+  if (car && !CAR_VALUES.includes(car)) {
+    return { ok: false, error: "La scelta sull'auto non è valida." };
+  }
+
   record.adults = String(adults);
   record.children = String(children);
   record.childrenAges = ages.join(", ");
   record.dietary = dietary;
   record.allergies = allergies;
   record.hotel = hotel;
+  record.car = car;
 
   return { ok: true, record };
 }

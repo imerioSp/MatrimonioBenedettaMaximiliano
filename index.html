@@ -50,7 +50,7 @@
       <a href="#top" class="brand">
         <picture>
           <source srcset="./assets/img/logo-bm.webp" type="image/webp" />
-          <img src="./assets/img/logo-bm.png" alt="" class="brand-logo" width="480" height="343" />
+          <img src="./assets/img/logo-bm.png" alt="" class="brand-logo" width="960" height="686" />
         </picture>
         <span class="brand-text">Benedetta &amp; Maximiliano</span>
       </a>
@@ -82,7 +82,7 @@
           <div class="monogram-wrap">
             <picture>
               <source srcset="./assets/img/logo-bm.webp" type="image/webp" />
-              <img src="./assets/img/logo-bm.png" alt="Acquerello della Chiesa di San Pietro Caveoso e del Sasso Caveoso a Matera" class="hero-logo" width="480" height="343" />
+              <img src="./assets/img/logo-bm.png" alt="Acquerello della Chiesa di San Pietro Caveoso e del Sasso Caveoso a Matera" class="hero-logo" width="960" height="686" />
             </picture>
           </div>
 
@@ -132,9 +132,12 @@
             </div>
           </div>
 
-          <p class="hero-story">
-            <mark class="placeholder">[Da completare: la vostra storia, 2-3 righe]</mark>
-          </p>
+          <div class="hero-story">
+            <p>Un incontro tra milioni di persone. Due sguardi, un destino e una storia tutta da scrivere.</p>
+            <p>È iniziato tutto davanti al sagrato di una chiesa, a Rovello Porro. Da lì sono nati un grande amore, mille avventure, viaggi, emozioni e sogni condivisi.</p>
+            <p>E ora siamo pronti per la nostra avventura più bella: una vita intera da vivere insieme.</p>
+            <p class="hero-signature">Max &amp; Betty <span aria-hidden="true">❤️</span></p>
+          </div>
         </div>
       </div>
     </section>
@@ -178,7 +181,12 @@
               <p class="location-desc">
                 Nel Sasso Caveoso, ai piedi della Civita: una chiesa di origine medievale affacciata sulla Gravina di Matera.
               </p>
-              <p class="location-desc"><mark class="placeholder">[Da completare: accessibilità e indicazioni per raggiungere la chiesa a piedi]</mark></p>
+              <p class="location-desc">
+                <strong>Per arrivare a piedi:</strong> da Piazzetta Pascoli si scende nel Sasso Caveoso lungo via Bruno Buozzi fino a Piazza San Pietro Caveoso, davanti alla chiesa. Il percorso è in discesa, con gradini e pietre irregolari: vi consigliamo scarpe comode.
+              </p>
+              <p class="location-desc">
+                <strong>Accessibilità:</strong> i vicoli dei Sassi hanno gradini e dislivelli, quindi il percorso può essere difficile con una sedia a rotelle o un passeggino. Se avete esigenze di mobilità, scrivetelo nelle note dell'RSVP: vi aiuteremo a trovare la soluzione più adatta.
+              </p>
               <div class="location-links">
                 <a href="https://www.google.com/maps/search/?api=1&amp;query=Chiesa+di+San+Pietro+Caveoso%2C+Piazza+San+Pietro+Caveoso+1%2C+75100+Matera" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" aria-label="Apri la Chiesa di San Pietro Caveoso in Google Maps">
                   Apri in Google Maps ↗
@@ -390,6 +398,18 @@
                     <label for="allergies">Allergie o intolleranze</label>
                     <input type="text" id="allergies" name="allergies" placeholder="Es. lattosio, frutta a guscio, crostacei..." />
                   </div>
+
+                  <div class="form-group">
+                    <label for="car">Siete automuniti?</label>
+                    <select id="car" name="car" aria-describedby="carHelp">
+                      <option value="" selected>Preferisco non indicarlo</option>
+                      <option value="Sì, sono automunito">Sì, sono automunito</option>
+                      <option value="No, non sono automunito">No, non sono automunito</option>
+                    </select>
+                    <p class="form-hint" id="carHelp">
+                      Ci aiuta a organizzare parcheggi e spostamenti.
+                    </p>
+                  </div>
                 </div>
               </div>
 
@@ -504,7 +524,7 @@
     <div class="container footer-inner">
       <picture>
         <source srcset="./assets/img/logo-bm.webp" type="image/webp" />
-        <img src="./assets/img/logo-bm.png" alt="" class="footer-logo" width="480" height="343" loading="lazy" />
+        <img src="./assets/img/logo-bm.png" alt="" class="footer-logo" width="960" height="686" loading="lazy" />
       </picture>
       <p class="footer-names">Benedetta &amp; Maximiliano</p>
       <p class="footer-date">31 maggio 2027 · Matera</p>
