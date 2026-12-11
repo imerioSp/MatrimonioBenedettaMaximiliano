@@ -13,7 +13,6 @@ const records = [
     childrenAges: "4 anni",
     dietary: "Vegetariano",
     allergies: "lattosio",
-    hotel: "No, non occorre l'hotel",
     car: "Sì, sono automunito",
     notes: "Arriviamo venerdì"
   },
@@ -26,7 +25,6 @@ const records = [
     childrenAges: "",
     dietary: "",
     allergies: "",
-    hotel: "",
     notes: ""
   }
 ];
@@ -51,13 +49,14 @@ describe("buildWorkbook", () => {
     assert.equal(sheet.getRow(2).getCell(2).value, "Marco Rossi");
     assert.equal(sheet.getRow(2).getCell(4).value, "2");
     assert.equal(sheet.getRow(2).getCell(8).value, "lattosio");
-    assert.equal(sheet.getRow(2).getCell(10).value, "Sì, sono automunito");
+    assert.equal(sheet.getRow(2).getCell(9).value, "Sì, sono automunito");
     assert.equal(sheet.getRow(3).getCell(2).value, "Anna Bianchi");
     assert.equal(sheet.getRow(3).getCell(3).value, "No, purtroppo non potrò");
   });
 
-  it("non espone più il nome dell'hotel Chiostro nelle intestazioni", () => {
-    assert.equal(COLUMNS.some((col) => /chiostro/i.test(col.header)), false);
+  it("non esporta più dati sull'alloggio", () => {
+    assert.equal(COLUMNS.some((col) => col.key === "hotel"), false);
+    assert.equal(COLUMNS.some((col) => /hotel|chiostro|alloggio/i.test(col.header)), false);
   });
 
   it("genera un foglio vuoto con sola intestazione", async () => {

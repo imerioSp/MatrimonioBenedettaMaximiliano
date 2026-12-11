@@ -162,7 +162,6 @@ export function adminPageHtml() {
               <th scope="col">Età bambini</th>
               <th scope="col">Menu</th>
               <th scope="col">Allergie</th>
-              <th scope="col">Hotel</th>
               <th scope="col">Note</th>
               <th scope="col">Azioni</th>
             </tr>
@@ -268,8 +267,7 @@ export function adminPageHtml() {
             textCell(record.children),
             textCell(record.childrenAges),
             textCell(record.dietary),
-            textCell(record.allergies),
-            textCell(record.hotel)
+            textCell(record.allergies)
           );
           const notes = textCell(record.notes);
           notes.className = "notes";
