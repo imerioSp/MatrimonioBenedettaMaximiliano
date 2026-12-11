@@ -19,6 +19,7 @@ export const DIETARY_VALUES = [
   "Vegetariano",
   "Vegano",
   "Senza glutine (celiachia)",
+  "No pesce",
   "Misto nel gruppo (specifico nelle note)"
 ];
 
