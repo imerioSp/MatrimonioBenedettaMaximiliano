@@ -21,8 +21,8 @@ body {
   color: var(--ink);
   background-color: var(--paper);
   background-image:
-    radial-gradient(rgba(184, 139, 63, 0.045) 1px, transparent 0),
-    radial-gradient(rgba(199, 130, 107, 0.035) 1px, transparent 0);
+    radial-gradient(rgba(74, 102, 72, 0.045) 1px, transparent 0),
+    radial-gradient(rgba(79, 107, 73, 0.035) 1px, transparent 0);
   background-size: 28px 28px;
   background-position: 0 0, 14px 14px;
   font-size: 1.12rem;
@@ -76,9 +76,9 @@ a:hover {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(250, 247, 242, 0.92);
+  background: rgba(247, 244, 233, 0.92);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(235, 195, 174, 0.45);
+  border-bottom: 1px solid rgba(203, 216, 194, 0.45);
   transition: box-shadow 0.25s ease;
 }
 
@@ -193,8 +193,8 @@ a:hover {
   border-radius: var(--radius-lg);
   padding: 1.25rem;
   box-shadow:
-    0 20px 55px rgba(74, 52, 38, 0.09),
-    0 0 0 1px rgba(235, 195, 174, 0.55);
+    0 20px 55px rgba(45, 60, 45, 0.09),
+    0 0 0 1px rgba(203, 216, 194, 0.55);
   position: relative;
 }
 
@@ -203,7 +203,7 @@ a:hover {
   position: absolute;
   inset: 0;
   border-radius: var(--radius-lg);
-  background: linear-gradient(135deg, rgba(235, 195, 174, 0.16) 0%, transparent 35%, transparent 65%, rgba(215, 180, 106, 0.12) 100%);
+  background: linear-gradient(135deg, rgba(203, 216, 194, 0.16) 0%, transparent 35%, transparent 65%, rgba(168, 189, 159, 0.12) 100%);
   pointer-events: none;
 }
 
@@ -222,7 +222,7 @@ a:hover {
   width: min(175px, 44vw);
   height: auto;
   margin: 0 auto;
-  filter: drop-shadow(0 6px 12px rgba(184, 139, 63, 0.18));
+  filter: drop-shadow(0 6px 12px rgba(74, 102, 72, 0.18));
 }
 
 .eyebrow {
@@ -264,13 +264,13 @@ a:hover {
 .ribbon-line {
   flex: 1;
   height: 10px;
-  background: linear-gradient(180deg, rgba(235, 195, 174, 0.4), rgba(235, 195, 174, 0.85), rgba(235, 195, 174, 0.4));
+  background: linear-gradient(180deg, rgba(203, 216, 194, 0.4), rgba(203, 216, 194, 0.85), rgba(203, 216, 194, 0.4));
   border-radius: 2px;
 }
 
 .wax-seal {
   display: inline-flex;
-  filter: drop-shadow(0 5px 10px rgba(159, 93, 72, 0.28));
+  filter: drop-shadow(0 5px 10px rgba(79, 107, 73, 0.28));
 }
 
 .wedding-date {
@@ -298,7 +298,7 @@ a:hover {
   gap: 0.5rem 0.9rem;
   padding: 0.8rem 1.2rem;
   background: var(--paper);
-  border: 1px solid rgba(235, 195, 174, 0.65);
+  border: 1px solid rgba(203, 216, 194, 0.65);
   border-radius: 999px;
   margin-bottom: 2.1rem;
 }
@@ -364,7 +364,7 @@ a:hover {
 .btn-primary {
   background: var(--wax-dark);
   color: #fff;
-  box-shadow: 0 8px 20px rgba(199, 130, 107, 0.26);
+  box-shadow: 0 8px 20px rgba(79, 107, 73, 0.26);
 }
 
 .btn-primary:hover {
@@ -552,7 +552,7 @@ a:hover {
 
 .media-tabs {
   display: flex;
-  background: rgba(250, 247, 242, 0.96);
+  background: rgba(247, 244, 233, 0.96);
   border-bottom: 1px solid var(--border);
 }
 
@@ -615,8 +615,8 @@ a:hover {
   justify-content: center;
   text-align: center;
   background:
-    radial-gradient(circle at top right, rgba(235, 195, 174, 0.35), transparent 60%),
-    linear-gradient(180deg, #FAF7F2, #F3ECE3);
+    radial-gradient(circle at top right, rgba(203, 216, 194, 0.35), transparent 60%),
+    linear-gradient(180deg, #F7F4E9, #ECE9DA);
 }
 
 .location-photo.loaded + .photo-fallback {
@@ -886,7 +886,7 @@ input[aria-invalid="true"],
 select[aria-invalid="true"],
 textarea[aria-invalid="true"] {
   border-color: var(--wax-dark) !important;
-  box-shadow: 0 0 0 3px rgba(142, 79, 59, 0.22) !important;
+  box-shadow: 0 0 0 3px rgba(166, 59, 42, 0.22) !important;
   background: #FFF8F6 !important;
 }
 
@@ -944,7 +944,7 @@ select,
 textarea {
   width: 100%;
   padding: 0.8rem 0.95rem;
-  border: 1px solid rgba(184, 139, 63, 0.32);
+  border: 1px solid var(--border-control);
   border-radius: var(--radius-sm);
   background: var(--paper);
   font-family: var(--font-sans);
@@ -958,7 +958,7 @@ input:focus, select:focus, textarea:focus {
   outline: none;
   border-color: var(--wax);
   background: #fff;
-  box-shadow: 0 0 0 3px rgba(235, 195, 174, 0.35);
+  box-shadow: 0 0 0 3px rgba(203, 216, 194, 0.35);
 }
 
 .radio-pills {
@@ -987,7 +987,7 @@ input:focus, select:focus, textarea:focus {
   min-height: 44px;
   padding: 0.65rem 1.05rem;
   border-radius: 999px;
-  border: 1px solid rgba(184, 139, 63, 0.32);
+  border: 1px solid var(--border-control);
   background: var(--paper);
   font-size: 0.875rem;
   color: var(--ink);
@@ -1083,7 +1083,7 @@ input:focus, select:focus, textarea:focus {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 1.15rem 1.4rem;
-  box-shadow: 0 6px 18px rgba(74, 52, 38, 0.04);
+  box-shadow: 0 6px 18px rgba(45, 60, 45, 0.04);
 }
 
 .faq-item summary {
@@ -1124,7 +1124,7 @@ input:focus, select:focus, textarea:focus {
 /* Footer */
 .site-footer {
   background: var(--card-bg);
-  border-top: 1px solid rgba(235, 195, 174, 0.6);
+  border-top: 1px solid rgba(203, 216, 194, 0.6);
   padding: 3.5rem 0;
   text-align: center;
 }
@@ -1317,7 +1317,7 @@ input:focus, select:focus, textarea:focus {
     font-size: 1rem;
     font-weight: 600;
     letter-spacing: 0.04em;
-    box-shadow: 0 10px 26px rgba(74, 52, 38, 0.25);
+    box-shadow: 0 10px 26px rgba(45, 60, 45, 0.25);
     transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
   }
 
@@ -1504,7 +1504,7 @@ fieldset.form-group legend {
 
 input[aria-invalid="true"] {
   border-color: var(--wax-dark);
-  box-shadow: 0 0 0 3px rgba(142, 79, 59, 0.18);
+  box-shadow: 0 0 0 3px rgba(166, 59, 42, 0.18);
 }
 
 /* Mappe caricate solo al tocco */
@@ -1534,8 +1534,8 @@ input[aria-invalid="true"] {
   font-family: var(--font-sans);
   color: var(--ink);
   background:
-    radial-gradient(circle at top right, rgba(235, 195, 174, 0.35), transparent 60%),
-    linear-gradient(180deg, #FAF7F2, #F3ECE3);
+    radial-gradient(circle at top right, rgba(203, 216, 194, 0.35), transparent 60%),
+    linear-gradient(180deg, #F7F4E9, #ECE9DA);
 }
 
 .map-load-icon {
