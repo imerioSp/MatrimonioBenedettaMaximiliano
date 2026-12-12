@@ -5,6 +5,7 @@ import {
   ensureRecordIds,
   findDuplicateSubmission,
   removeRecordById,
+  updateRecordById,
   withRecordId
 } from "./records.js";
 
@@ -127,6 +128,16 @@ export async function deleteSubmission(id) {
       return { ...removed, reason: "persist_ids" };
     }
     return removed;
+  });
+}
+
+export async function updateSubmission(id, next) {
+  return mutateSubmissions((records) => {
+    const updated = updateRecordById(records, id, next);
+    if (!updated.ok && updated.changed) {
+      return { ...updated, reason: "persist_ids" };
+    }
+    return updated;
   });
 }
 

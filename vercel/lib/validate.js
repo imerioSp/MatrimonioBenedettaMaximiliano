@@ -149,3 +149,42 @@ export function validateRsvp(body) {
 
   return { ok: true, record };
 }
+
+// Campi della conferma modificabili dall'area riservata.
+export const EDITABLE_RECORD_FIELDS = [
+  "guestName",
+  "email",
+  "attendance",
+  "adults",
+  "children",
+  "childrenAges",
+  "dietary",
+  "allergies",
+  "car",
+  "notes"
+];
+
+/**
+ * Valida la modifica di una conferma esistente: applica solo i campi inviati,
+ * riusa le regole del modulo RSVP e conserva id e data di ricezione originali.
+ * @returns {{ ok: false, error: string } | { ok: true, record: object }}
+ */
+export function validateRecordEdit(existing, changes) {
+  if (!existing || typeof existing !== "object" || Array.isArray(existing)) {
+    return { ok: false, error: "Conferma non valida." };
+  }
+  const candidate = { ...existing };
+  for (const field of EDITABLE_RECORD_FIELDS) {
+    if (changes && Object.prototype.hasOwnProperty.call(changes, field)) {
+      candidate[field] = changes[field];
+    }
+  }
+  const validated = validateRsvp(candidate);
+  if (!validated.ok) {
+    return validated;
+  }
+  return {
+    ok: true,
+    record: { ...validated.record, id: existing.id, receivedAt: existing.receivedAt }
+  };
+}
