@@ -1469,6 +1469,7 @@ textarea:focus-visible {
 /* Link dentro il testo: sottolineati, non solo colorati */
 .perk-list a,
 .faq-item p a,
+.travel-panel a,
 .section-lead a,
 .gift-card a {
   text-decoration: underline;

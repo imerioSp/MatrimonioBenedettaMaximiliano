@@ -91,6 +91,26 @@ const badgeText = (document) =>
 const submitButton = (document) =>
   document.querySelector('#rsvpForm button[type="submit"]');
 
+describe('Link "clicca qui": devono aprire Google Maps', () => {
+  it('ogni "(clicca qui)" è un link a Google Maps', () => {
+    const dom = new JSDOM(readFileSync(INDEX_HTML, 'utf8'));
+    const anchors = [...dom.window.document.querySelectorAll('a')].filter((a) =>
+      a.textContent.includes('clicca qui')
+    );
+
+    assert.ok(anchors.length > 0, 'attesi link "(clicca qui)" nella pagina');
+    for (const anchor of anchors) {
+      assert.match(
+        anchor.getAttribute('href') || '',
+        /^https:\/\/(www\.)?google\.com\/maps|^https:\/\/maps\.google\.com/,
+        `"${anchor.textContent.trim()}" deve puntare a Google Maps, non a ${anchor.getAttribute('href')}`
+      );
+      assert.equal(anchor.getAttribute('target'), '_blank');
+      assert.match(anchor.getAttribute('rel') || '', /noopener/);
+    }
+  });
+});
+
 describe('RSVP: riepilogo e doppia conferma su errore', () => {
   let harness = null;
 
