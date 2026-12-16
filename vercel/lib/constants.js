@@ -1,6 +1,10 @@
-// Unica origine consentita per CORS (sito su GitHub Pages). Fissa nel codice:
+// Origini consentite per CORS (sito su GitHub Pages). Fisse nel codice:
 // nessuna env var può aggiungere altre origini o wildcard.
-export const ALLOWED_ORIGIN = "https://imeriosp.github.io";
+export const ALLOWED_ORIGINS = [
+  "https://imeriosp.github.io",
+  "https://maxebenny.site",
+  "https://www.maxebenny.site"
+];
 
 // Nomi degli sposi usati nei testi del backend (mail, metadati Excel).
 export const COUPLE_NAMES = "Benedetta & Maximiliano";
