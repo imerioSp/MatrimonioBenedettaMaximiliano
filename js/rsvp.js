@@ -138,6 +138,7 @@ function initRsvpForm() {
     const dietary = document.getElementById("dietary")?.value || "";
     const allergies = document.getElementById("allergies")?.value.trim() || "Nessuna";
     const car = document.getElementById("car")?.value || "";
+    const navetta = document.getElementById("navetta")?.value || "";
     const notes = document.getElementById("notes")?.value.trim() || "";
     const honeypot = form.querySelector('input[name="website"]')?.value || "";
 
@@ -154,6 +155,7 @@ function initRsvpForm() {
       lines.push(`Menu: ${dietary}`);
       lines.push(`Allergie/Intolleranze: ${allergies}`);
       if (car) lines.push(`Auto: ${car}`);
+      if (navetta) lines.push(`Navetta: ${navetta}`);
     }
 
     if (notes) {
@@ -206,6 +208,7 @@ function initRsvpForm() {
         payload.dietary = dietary;
         payload.allergies = allergies;
         payload.car = car;
+        payload.navetta = navetta;
         ageInputs.forEach((el, idx) => {
           payload["childAge_" + (idx + 1)] = el.value.trim();
         });
@@ -257,6 +260,7 @@ function initRsvpForm() {
             dietary: attending ? dietary : "-",
             allergies: attending ? allergies : "-",
             car: attending ? car : "-",
+            navetta: attending ? navetta : "-",
             notes
           })
         });
