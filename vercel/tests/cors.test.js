@@ -1,15 +1,27 @@
 import { describe, it, beforeEach, afterEach } from "node:test";
 import assert from "node:assert/strict";
 import { applyCors, isAllowedOrigin } from "../lib/cors.js";
-import { ALLOWED_ORIGIN } from "../lib/constants.js";
+import { ALLOWED_ORIGINS } from "../lib/constants.js";
 import rsvpHandler from "../api/rsvp.js";
 
-const ALLOWED = "https://imeriosp.github.io";
+// Le tre origini fisse nel codice: sito storico su GitHub Pages e nuovo dominio.
+const EXPECTED = [
+  "https://imeriosp.github.io",
+  "https://maxebenny.site",
+  "https://www.maxebenny.site"
+];
+
+// Varianti non previste: http, www o sottodomini in più/meno, suffissi ingannevoli,
+// origini opache e wildcard. Nessuna deve passare.
 const OTHERS = [
   "https://evil.example",
   "http://imeriosp.github.io",
+  "http://maxebenny.site",
+  "http://www.maxebenny.site",
   "https://imeriosp.github.io.evil.example",
   "https://www.imeriosp.github.io",
+  "https://maxebenny.site.evil.example",
+  "https://evil.maxebenny.site",
   "https://matrimonio-rsvp.vercel.app",
   "null",
   "*"
@@ -43,9 +55,16 @@ describe("CORS", () => {
     else process.env.ALLOWED_ORIGIN = previousEnv;
   });
 
-  it("l'unica origine ammessa è https://imeriosp.github.io", () => {
-    assert.equal(ALLOWED_ORIGIN, ALLOWED);
-    assert.equal(isAllowedOrigin({ headers: { origin: ALLOWED } }), true);
+  it("le origini ammesse sono esattamente le tre previste", () => {
+    assert.ok(Array.isArray(ALLOWED_ORIGINS));
+    assert.deepEqual([...ALLOWED_ORIGINS].sort(), [...EXPECTED].sort());
+    assert.equal(new Set(ALLOWED_ORIGINS).size, ALLOWED_ORIGINS.length);
+  });
+
+  it("accetta ciascuna origine ammessa", () => {
+    for (const origin of ALLOWED_ORIGINS) {
+      assert.equal(isAllowedOrigin({ headers: { origin } }), true, origin);
+    }
   });
 
   it("rifiuta le altre origini", () => {
@@ -63,30 +82,44 @@ describe("CORS", () => {
     assert.equal(isAllowedOrigin({ headers: { origin: "https://evil.example" } }), false);
     process.env.ALLOWED_ORIGIN = "*";
     assert.equal(isAllowedOrigin({ headers: { origin: "https://evil.example" } }), false);
-    assert.equal(isAllowedOrigin({ headers: { origin: ALLOWED } }), true);
+    for (const origin of ALLOWED_ORIGINS) {
+      assert.equal(isAllowedOrigin({ headers: { origin } }), true, origin);
+    }
   });
 
-  it("aggiunge Access-Control-Allow-Origin solo per l'origine ammessa", () => {
-    const ok = mockRes();
-    applyCors({ headers: { origin: ALLOWED } }, ok);
-    assert.equal(ok.getHeader("access-control-allow-origin"), ALLOWED);
-    assert.equal(ok.getHeader("vary"), "Origin");
+  it("aggiunge Access-Control-Allow-Origin con l'origine ammessa che ha fatto la richiesta", () => {
+    for (const origin of ALLOWED_ORIGINS) {
+      const ok = mockRes();
+      applyCors({ headers: { origin } }, ok);
+      assert.equal(ok.getHeader("access-control-allow-origin"), origin);
+      assert.equal(ok.getHeader("vary"), "Origin");
+    }
+  });
 
+  it("non aggiunge Access-Control-Allow-Origin per le altre origini", () => {
     for (const origin of OTHERS) {
       const ko = mockRes();
       applyCors({ headers: { origin } }, ko);
       assert.equal(ko.getHeader("access-control-allow-origin"), undefined, origin);
     }
   });
+
+  it("senza header Origin non aggiunge Access-Control-Allow-Origin", () => {
+    const res = mockRes();
+    applyCors({ headers: {} }, res);
+    assert.equal(res.getHeader("access-control-allow-origin"), undefined);
+  });
 });
 
 describe("POST /api/rsvp e preflight OPTIONS", () => {
-  it("preflight dall'origine ammessa: 204 con header CORS", async () => {
-    const res = mockRes();
-    await rsvpHandler({ method: "OPTIONS", headers: { origin: ALLOWED } }, res);
-    assert.equal(res.statusCode, 204);
-    assert.equal(res.getHeader("access-control-allow-origin"), ALLOWED);
-    assert.match(String(res.getHeader("access-control-allow-methods")), /POST/);
+  it("preflight da ciascuna origine ammessa: 204 con header CORS", async () => {
+    for (const origin of ALLOWED_ORIGINS) {
+      const res = mockRes();
+      await rsvpHandler({ method: "OPTIONS", headers: { origin } }, res);
+      assert.equal(res.statusCode, 204, origin);
+      assert.equal(res.getHeader("access-control-allow-origin"), origin);
+      assert.match(String(res.getHeader("access-control-allow-methods")), /POST/);
+    }
   });
 
   it("preflight da altre origini: 403 senza header CORS", async () => {
@@ -107,7 +140,7 @@ describe("POST /api/rsvp e preflight OPTIONS", () => {
     }
   });
 
-  it("POST dall'origine ammessa: passa il controllo CORS e risponde con l'header", async () => {
+  it("POST da ciascuna origine ammessa: passa il controllo CORS e risponde con l'header", async () => {
     const saved = {
       blob: process.env.BLOB_READ_WRITE_TOKEN,
       resend: process.env.RESEND_API_KEY,
@@ -118,10 +151,12 @@ describe("POST /api/rsvp e preflight OPTIONS", () => {
     // basta per verificare che l'origine ammessa non venga rifiutata con 403.
     delete process.env.BLOB_READ_WRITE_TOKEN;
     try {
-      const res = mockRes();
-      await rsvpHandler({ method: "POST", headers: { origin: ALLOWED } }, res);
-      assert.notEqual(res.statusCode, 403);
-      assert.equal(res.getHeader("access-control-allow-origin"), ALLOWED);
+      for (const origin of ALLOWED_ORIGINS) {
+        const res = mockRes();
+        await rsvpHandler({ method: "POST", headers: { origin } }, res);
+        assert.notEqual(res.statusCode, 403, origin);
+        assert.equal(res.getHeader("access-control-allow-origin"), origin);
+      }
     } finally {
       if (saved.blob !== undefined) process.env.BLOB_READ_WRITE_TOKEN = saved.blob;
       if (saved.resend !== undefined) process.env.RESEND_API_KEY = saved.resend;
