@@ -2,14 +2,16 @@ import {
   ATTENDANCE_VALUES,
   CAR_VALUES,
   DIETARY_VALUES,
-  EXPORT_FILENAME
+  EXPORT_FILENAME,
+  NAVETTA_VALUES
 } from "./constants.js";
 
 export function adminPageHtml() {
   const optionValues = JSON.stringify({
     attendance: ATTENDANCE_VALUES,
     dietary: DIETARY_VALUES,
-    car: CAR_VALUES
+    car: CAR_VALUES,
+    navetta: NAVETTA_VALUES
   });
   return `<!DOCTYPE html>
 <html lang="it">
@@ -198,6 +200,7 @@ export function adminPageHtml() {
               <th scope="col">Menu</th>
               <th scope="col">Allergie</th>
               <th scope="col">Auto</th>
+              <th scope="col">Navetta</th>
               <th scope="col">Note</th>
               <th scope="col">Azioni</th>
             </tr>
@@ -258,6 +261,10 @@ export function adminPageHtml() {
           <label for="editCar">Auto</label>
           <select id="editCar" name="car"></select>
         </div>
+        <div class="field">
+          <label for="editNavetta">Navetta</label>
+          <select id="editNavetta" name="navetta"></select>
+        </div>
         <div class="field field-wide">
           <label for="editNotes">Note</label>
           <textarea id="editNotes" name="notes" rows="3" maxlength="2000"></textarea>
@@ -298,6 +305,7 @@ export function adminPageHtml() {
       const editDietary = document.getElementById("editDietary");
       const editAllergies = document.getElementById("editAllergies");
       const editCar = document.getElementById("editCar");
+      const editNavetta = document.getElementById("editNavetta");
       const editNotes = document.getElementById("editNotes");
       const editStatus = document.getElementById("editStatus");
       const editSave = document.getElementById("editSave");
@@ -391,7 +399,8 @@ export function adminPageHtml() {
             textCell(record.childrenAges),
             textCell(record.dietary),
             textCell(record.allergies),
-            textCell(record.car)
+            textCell(record.car),
+            textCell(record.navetta)
           );
           const notes = textCell(record.notes);
           notes.className = "notes";
@@ -438,6 +447,7 @@ export function adminPageHtml() {
         editDietary.value = record.dietary || "";
         editAllergies.value = record.allergies === "Nessuna" ? "" : (record.allergies || "");
         editCar.value = record.car || "";
+        editNavetta.value = record.navetta || "";
         editNotes.value = record.notes || "";
         setStatus(editStatus, "", null);
         if (typeof editDialog.showModal === "function") editDialog.showModal();
@@ -494,6 +504,7 @@ export function adminPageHtml() {
           dietary: editDietary.value,
           allergies: editAllergies.value.trim(),
           car: editCar.value,
+          navetta: editNavetta.value,
           notes: editNotes.value.trim()
         };
         setStatus(editStatus, "Salvataggio in corso...", null);
@@ -608,6 +619,7 @@ export function adminPageHtml() {
       fillSelect(editAttendance, OPTIONS.attendance, false);
       fillSelect(editDietary, OPTIONS.dietary, true);
       fillSelect(editCar, OPTIONS.car, true);
+      fillSelect(editNavetta, OPTIONS.navetta, true);
       editForm.addEventListener("submit", saveEdit);
       document.getElementById("editCancel").addEventListener("click", function () {
         if (editDialog.open) editDialog.close();

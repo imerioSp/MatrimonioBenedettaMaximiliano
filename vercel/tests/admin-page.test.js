@@ -18,9 +18,12 @@ describe("adminPageHtml", () => {
 
   it("ha la modifica per riga, la colonna Auto e la chiamata PUT", () => {
     assert.match(html, /<th scope="col">Auto<\/th>/);
+    assert.match(html, /<th scope="col">Navetta<\/th>/);
+    assert.match(html, /id="editNavetta"/);
     assert.match(html, /id="editDialog"/);
     assert.match(html, /method: "PUT"/);
     assert.match(html, /Sì, sono automunito/);
+    assert.match(html, /Sì, ho bisogno della navetta/);
     assert.doesNotMatch(html, /hotel/i);
   });
 

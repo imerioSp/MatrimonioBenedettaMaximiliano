@@ -3,7 +3,8 @@ import {
   CAR_VALUES,
   DIETARY_VALUES,
   LIMITS,
-  HONEYPOT_FIELD
+  HONEYPOT_FIELD,
+  NAVETTA_VALUES
 } from "./constants.js";
 
 function asString(value) {
@@ -81,6 +82,7 @@ export function validateRsvp(body) {
     dietary: "",
     allergies: "",
     car: "",
+    navetta: "",
     notes: asString(body.notes)
   };
 
@@ -140,12 +142,20 @@ export function validateRsvp(body) {
     return { ok: false, error: "La scelta sull'auto non è valida." };
   }
 
+  // Navetta: domanda facoltativa del modulo; se presente deve essere una delle
+  // risposte previste.
+  const navetta = asString(body.navetta);
+  if (navetta && !NAVETTA_VALUES.includes(navetta)) {
+    return { ok: false, error: "La scelta sulla navetta non è valida." };
+  }
+
   record.adults = String(adults);
   record.children = String(children);
   record.childrenAges = ages.join(", ");
   record.dietary = dietary;
   record.allergies = allergies;
   record.car = car;
+  record.navetta = navetta;
 
   return { ok: true, record };
 }
@@ -161,6 +171,7 @@ export const EDITABLE_RECORD_FIELDS = [
   "dietary",
   "allergies",
   "car",
+  "navetta",
   "notes"
 ];
 
