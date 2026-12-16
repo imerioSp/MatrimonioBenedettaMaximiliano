@@ -14,6 +14,7 @@ const records = [
     dietary: "Vegetariano",
     allergies: "lattosio",
     car: "Sì, sono automunito",
+    navetta: "Sì, ho bisogno della navetta",
     notes: "Arriviamo venerdì"
   },
   {
@@ -50,6 +51,7 @@ describe("buildWorkbook", () => {
     assert.equal(sheet.getRow(2).getCell(4).value, "2");
     assert.equal(sheet.getRow(2).getCell(8).value, "lattosio");
     assert.equal(sheet.getRow(2).getCell(9).value, "Sì, sono automunito");
+    assert.equal(sheet.getRow(2).getCell(10).value, "Sì, ho bisogno della navetta");
     assert.equal(sheet.getRow(3).getCell(2).value, "Anna Bianchi");
     assert.equal(sheet.getRow(3).getCell(3).value, "No, purtroppo non potrò");
   });

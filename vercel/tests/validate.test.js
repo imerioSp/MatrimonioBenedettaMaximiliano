@@ -1,7 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { validateRecordEdit, validateRsvp } from "../lib/validate.js";
-import { LIMITS, HONEYPOT_FIELD, DIETARY_VALUES } from "../lib/constants.js";
+import { LIMITS, HONEYPOT_FIELD, DIETARY_VALUES, NAVETTA_VALUES } from "../lib/constants.js";
 
 const attending = {
   guestName: "Marco Rossi",
@@ -12,6 +12,7 @@ const attending = {
   dietary: "Vegetariano",
   allergies: "lattosio",
   car: "Sì, sono automunito",
+  navetta: "Sì, ho bisogno della navetta",
   notes: "Arriviamo venerdì"
 };
 
@@ -26,6 +27,7 @@ describe("validateRsvp", () => {
     assert.equal(result.record.dietary, "Vegetariano");
     assert.equal(result.record.allergies, "lattosio");
     assert.equal(result.record.car, "Sì, sono automunito");
+    assert.equal(result.record.navetta, "Sì, ho bisogno della navetta");
     assert.ok(result.record.receivedAt);
   });
 
@@ -90,6 +92,20 @@ describe("validateRsvp", () => {
     assert.equal("hotel" in result.record, false);
   });
 
+  it("accetta tutti i valori della navetta ed è facoltativa", () => {
+    for (const navetta of NAVETTA_VALUES) {
+      const result = validateRsvp({ ...attending, navetta });
+      assert.equal(result.ok, true, `navetta rifiutata: ${navetta}`);
+      assert.equal(result.record.navetta, navetta);
+    }
+    const empty = validateRsvp({ ...attending, navetta: "" });
+    assert.equal(empty.ok, true);
+    assert.equal(empty.record.navetta, "");
+    const missing = validateRsvp({ ...attending, navetta: undefined });
+    assert.equal(missing.ok, true);
+    assert.equal(missing.record.navetta, "");
+  });
+
   it("rifiuta adulti e bambini fuori intervallo", () => {
     assert.match(validateRsvp({ ...attending, adults: 0 }).error, /adulti/i);
     assert.match(validateRsvp({ ...attending, adults: 7 }).error, /adulti/i);
@@ -109,6 +125,7 @@ describe("validateRsvp", () => {
   it("rifiuta menu, allergie e note non validi", () => {
     assert.match(validateRsvp({ ...attending, dietary: "Sushi" }).error, /alimentare/i);
     assert.match(validateRsvp({ ...attending, car: "Bicicletta" }).error, /auto/i);
+    assert.match(validateRsvp({ ...attending, navetta: "Forse" }).error, /navetta/i);
     assert.match(
       validateRsvp({ ...attending, allergies: "x".repeat(LIMITS.allergies + 1) }).error,
       /allergie/i
@@ -145,11 +162,13 @@ describe("validateRecordEdit", () => {
   it("applica solo i campi inviati e conserva id e data di ricezione", () => {
     const result = validateRecordEdit(existing, {
       notes: "Nuova nota",
-      car: "No, non sono automunito"
+      car: "No, non sono automunito",
+      navetta: "No, non ho bisogno della navetta"
     });
     assert.equal(result.ok, true);
     assert.equal(result.record.notes, "Nuova nota");
     assert.equal(result.record.car, "No, non sono automunito");
+    assert.equal(result.record.navetta, "No, non ho bisogno della navetta");
     assert.equal(result.record.guestName, existing.guestName);
     assert.equal(result.record.id, "r1");
     assert.equal(result.record.receivedAt, existing.receivedAt);
@@ -157,6 +176,7 @@ describe("validateRecordEdit", () => {
 
   it("rifiuta i valori non previsti", () => {
     assert.match(validateRecordEdit(existing, { car: "Bicicletta" }).error, /auto/i);
+    assert.match(validateRecordEdit(existing, { navetta: "Forse" }).error, /navetta/i);
     assert.match(validateRecordEdit(existing, { dietary: "Sushi" }).error, /alimentare/i);
   });
 
