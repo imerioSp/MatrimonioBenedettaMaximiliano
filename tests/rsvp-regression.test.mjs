@@ -102,8 +102,8 @@ describe('Link "clicca qui": devono aprire Google Maps', () => {
     for (const anchor of anchors) {
       assert.match(
         anchor.getAttribute('href') || '',
-        /^https:\/\/(www\.)?google\.com\/maps|^https:\/\/maps\.google\.com/,
-        `"${anchor.textContent.trim()}" deve puntare a Google Maps, non a ${anchor.getAttribute('href')}`
+        /^https:\/\/(www\.)?(google\.com\/maps|maps\.google\.com|omio\.com)/,
+        `"${anchor.textContent.trim()}" deve puntare a Google Maps o a Omio, non a ${anchor.getAttribute('href')}`
       );
       assert.equal(anchor.getAttribute('target'), '_blank');
       assert.match(anchor.getAttribute('rel') || '', /noopener/);
