@@ -114,7 +114,7 @@ WEDDING_EVENTS.forEach((event) => {
   assert(event.end, `${event.id}: manca l'orario di fine`);
   assert(ics.includes("DTEND;TZID=Europe/Rome:"), `${event.id}: manca DTEND con TZID`);
   assert(ics.includes("DTSTART;TZID=Europe/Rome:20270531T110000"), `${event.id}: DTSTART deve essere le 11:00`);
-  assert(ics.includes("DTEND;TZID=Europe/Rome:20270531T123000"), `${event.id}: DTEND deve essere le 12:30`);
+  assert(ics.includes("DTEND;TZID=Europe/Rome:20270531T233000"), `${event.id}: DTEND deve essere le 23:30`);
   assert(event.title === "Matrimonio di Benedetta e Maximiliano", `${event.id}: titolo inatteso`);
   const expectedDescription = [
     "Cerimonia nuziale di Benedetta e Maximiliano, lunedì 31 maggio 2027 alle 11:00.",
@@ -130,7 +130,7 @@ WEDDING_EVENTS.forEach((event) => {
   const g = WeddingIcs.googleTemplateUrl(event);
   assert(g.startsWith("https://calendar.google.com/calendar/render?"), `${event.id}: URL Google non valido`);
   assert(g.includes("ctz=Europe%2FRome") || g.includes("ctz=Europe/Rome"), `${event.id}: manca ctz Google`);
-  assert(g.includes("20270531T110000") && g.includes("20270531T123000"), `${event.id}: date Google non corrette`);
+  assert(g.includes("20270531T110000") && g.includes("20270531T233000"), `${event.id}: date Google non corrette`);
 });
 
 assert(WEDDING_EVENTS.length === 1, "atteso un solo evento");
