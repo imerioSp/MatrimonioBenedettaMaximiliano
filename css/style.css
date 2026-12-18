@@ -13,6 +13,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* header fisso: le ancore non finiscono sotto la barra */
+  scroll-padding-top: 84px;
 }
 
 body {
@@ -772,7 +774,7 @@ a:hover {
   border: none;
   background: transparent;
   font-family: var(--font-ui);
-  font-size: 0.875rem;
+  font-size: 0.95rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
