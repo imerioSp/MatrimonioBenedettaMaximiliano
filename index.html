@@ -96,15 +96,28 @@
             <span class="wash-line"></span>
             <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true">
               <defs>
-                <linearGradient id="fediOro" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#E9D5A3"/>
-                  <stop offset="0.35" stop-color="#C9A45E"/>
-                  <stop offset="0.68" stop-color="#A5803F"/>
-                  <stop offset="1" stop-color="#D6B56E"/>
-                </linearGradient>
+                <radialGradient id="fedi-oro" cx="32%" cy="30%" r="78%" fx="32%" fy="30%">
+                  <stop offset="0" stop-color="#F7E5B8"/>
+                  <stop offset=".42" stop-color="#D8B476"/>
+                  <stop offset=".72" stop-color="#B08D57"/>
+                  <stop offset="1" stop-color="#7A582B"/>
+                </radialGradient>
+                <filter id="fedi-ombra" x="-25%" y="-25%" width="150%" height="150%">
+                  <feDropShadow dx="0" dy="1" stdDeviation=".6" flood-color="#3E5A45" flood-opacity=".30"/>
+                </filter>
               </defs>
-              <path d="M26.42 16.56 A12 12 0 1 1 21.04 12.7" fill="none" stroke="url(#fediOro)" stroke-width="4.2"/>
-              <path d="M21.58 31.44 A12 12 0 1 1 26.96 35.3" fill="none" stroke="url(#fediOro)" stroke-width="4.2"/>
+              <g fill="none" stroke="#6E4F26" stroke-width="4.2" filter="url(#fedi-ombra)">
+                <path d="M21.79 36.09 A13 13 0 1 1 25.97 33.41"/>
+                <path d="M26.21 11.91 A13 13 0 1 1 22.03 14.59"/>
+              </g>
+              <g fill="none" stroke="url(#fedi-oro)" stroke-width="3.6">
+                <path d="M21.79 36.09 A13 13 0 1 1 25.97 33.41"/>
+                <path d="M26.21 11.91 A13 13 0 1 1 22.03 14.59"/>
+              </g>
+              <g fill="none" stroke="#FAEDCB" stroke-width=".9" stroke-linecap="round" opacity=".75">
+                <path d="M4.44 20.64 A13 13 0 0 1 10.5 12.74"/>
+                <path d="M29.19 11.13 A13 13 0 0 1 37.5 12.74"/>
+              </g>
             </svg>
             <span class="wash-line"></span>
           </div>
