@@ -61,6 +61,22 @@ describe("buildWorkbook", () => {
     assert.equal(COLUMNS.some((col) => /hotel|chiostro|alloggio/i.test(col.header)), false);
   });
 
+  it("non esporta la colonna email", async () => {
+    assert.equal(COLUMNS.some((col) => col.key === "email"), false);
+    assert.equal(COLUMNS.some((col) => /email/i.test(col.header)), false);
+
+    const buffer = await buildWorkbook([
+      { ...records[0], email: "marco@example.com" }
+    ]);
+    const workbook = new ExcelJS.Workbook();
+    await workbook.xlsx.load(buffer);
+    const sheet = workbook.getWorksheet("Conferme RSVP");
+    const headers = sheet.getRow(1).values.slice(1);
+    assert.equal(headers.includes("Email"), false);
+    const rowValues = sheet.getRow(2).values.slice(1).map((value) => String(value ?? ""));
+    assert.equal(rowValues.includes("marco@example.com"), false);
+  });
+
   it("genera un foglio vuoto con sola intestazione", async () => {
     const buffer = await buildWorkbook([]);
     const workbook = new ExcelJS.Workbook();

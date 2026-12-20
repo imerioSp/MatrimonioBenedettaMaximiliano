@@ -12,8 +12,7 @@ export const COLUMNS = [
   { header: "Allergie/Intolleranze", key: "allergies", width: 32 },
   { header: "Auto", key: "car", width: 20 },
   { header: "Navetta", key: "navetta", width: 32 },
-  { header: "Note", key: "notes", width: 40 },
-  { header: "Email", key: "email", width: 32 }
+  { header: "Note", key: "notes", width: 40 }
 ];
 
 /**
@@ -47,8 +46,7 @@ export async function buildWorkbook(records) {
       allergies: record.allergies || "",
       car: record.car || "",
       navetta: record.navetta || "",
-      notes: record.notes || "",
-      email: record.email || ""
+      notes: record.notes || ""
     });
   }
 
