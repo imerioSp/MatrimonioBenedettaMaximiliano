@@ -69,6 +69,12 @@ describe("nome del file Excel e prefisso Blob", () => {
     assert.match(source, /"Content-Disposition",\s*`attachment; filename="\$\{EXPORT_FILENAME\}"`/);
   });
 
+  it("GET /api/rsvp-export rigenera il file dai dati correnti", () => {
+    const source = readFileSync(new URL("../api/rsvp-export.js", import.meta.url), "utf8");
+    assert.match(source, /buildWorkbook\(records\)/);
+    assert.doesNotMatch(source, /loadWorkbookBuffer/);
+  });
+
   it("i file Blob stanno sotto il prefisso matrimonio-bm/", () => {
     assert.equal(BLOB_PREFIX, "matrimonio-bm/");
     assert.equal(BLOB_JSON_PATH, "matrimonio-bm/rsvp/submissions.json");

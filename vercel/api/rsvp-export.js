@@ -1,5 +1,6 @@
 import { requestExportToken, exportTokenValid } from "../lib/auth.js";
-import { loadWorkbookBuffer } from "../lib/storage.js";
+import { loadSubmissions } from "../lib/storage.js";
+import { buildWorkbook } from "../lib/workbook.js";
 import { EXPORT_FILENAME } from "../lib/constants.js";
 
 export default async function handler(req, res) {
@@ -30,7 +31,10 @@ export default async function handler(req, res) {
 
   let file;
   try {
-    file = await loadWorkbookBuffer();
+    // Rigenera sempre dal JSON corrente: evita di servire una copia Excel
+    // rimasta nel Blob con colonne o dati vecchi.
+    const { records } = await loadSubmissions();
+    file = records.length ? await buildWorkbook(records) : null;
   } catch (err) {
     console.error("rsvp export failed", err && err.name);
     res.statusCode = 500;
