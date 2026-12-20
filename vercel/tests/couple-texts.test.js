@@ -26,6 +26,24 @@ describe("testi per Benedetta & Maximiliano", () => {
     assert.match(content.html, /matrimonio di Benedetta &amp; Maximiliano/);
   });
 
+  it("la mail include il link alla dashboard per gestire le risposte", () => {
+    const previous = process.env.PUBLIC_BASE_URL;
+    process.env.PUBLIC_BASE_URL = "https://rsvp.example.test";
+    try {
+      const content = buildNotificationContent({
+        record: { guestName: "Marco Rossi", attendance: "Sì, ci sarò" },
+        downloadUrl: "https://rsvp.example.test/api/rsvp-export?token=abc"
+      });
+      assert.ok(content.text.includes("Per visualizzare o modificare le risposte ricevute nel file Excel, vai alla dashboard:"));
+      assert.ok(content.text.includes("https://rsvp.example.test/admin"));
+      assert.ok(content.html.includes('<a href="https://rsvp.example.test/admin">Vai alla dashboard</a>'));
+      assert.ok(content.html.includes("visualizzare o modificare le risposte ricevute nel file Excel"));
+    } finally {
+      if (previous === undefined) delete process.env.PUBLIC_BASE_URL;
+      else process.env.PUBLIC_BASE_URL = previous;
+    }
+  });
+
   it("la mail non cita Imerio e Marilena", () => {
     assert.doesNotMatch(content.subject, OLD_NAMES);
     assert.doesNotMatch(content.text, OLD_NAMES);
