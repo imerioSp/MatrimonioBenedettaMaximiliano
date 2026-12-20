@@ -15,6 +15,12 @@ export function exportDownloadUrl() {
   return `${base}/api/rsvp-export?token=${encodeURIComponent(token)}`;
 }
 
+export function adminDashboardUrl() {
+  const base = publicBaseUrl();
+  if (!base) return "";
+  return `${base}/admin`;
+}
+
 export async function sendNotification({ record, downloadUrl }) {
   const apiKey = process.env.RESEND_API_KEY;
   const to = process.env.NOTIFY_EMAIL;
@@ -38,6 +44,7 @@ export async function sendNotification({ record, downloadUrl }) {
  */
 export function buildNotificationContent({ record, downloadUrl }) {
   const name = record.guestName;
+  const dashboardUrl = adminDashboardUrl();
   const subject = `Nuova conferma RSVP ${COUPLE_NAMES}: ${name}`;
   const text = [
     "Ciao,",
@@ -47,6 +54,14 @@ export function buildNotificationContent({ record, downloadUrl }) {
     "",
     "Puoi scaricare il file Excel con tutte le conferme da questo link protetto:",
     downloadUrl,
+    ...(dashboardUrl
+      ? [
+          "",
+          "Per visualizzare o modificare le risposte ricevute nel file Excel, vai alla dashboard:",
+          dashboardUrl,
+          "(serve il codice di accesso)"
+        ]
+      : []),
     "",
     "Conserva questo messaggio: il link contiene un codice di accesso personale."
   ].join("\n");
@@ -56,6 +71,11 @@ export function buildNotificationContent({ record, downloadUrl }) {
     <p><strong>${escapeHtml(name)}</strong> ha compilato il modulo RSVP del matrimonio di ${escapeHtml(COUPLE_NAMES)}.</p>
     <p>Presenza: ${escapeHtml(record.attendance)}</p>
     <p><a href="${escapeHtml(downloadUrl)}">Scarica il file Excel con tutte le conferme</a></p>
+    ${
+      dashboardUrl
+        ? `<p><a href="${escapeHtml(dashboardUrl)}">Vai alla dashboard</a> per visualizzare o modificare le risposte ricevute nel file Excel (serve il codice di accesso).</p>`
+        : ""
+    }
     <p>Conserva questo messaggio: il link contiene un codice di accesso personale.</p>
   `.trim();
 
