@@ -15,8 +15,6 @@ function initRsvpForm() {
   const statusEl = document.getElementById("formStatus");
   const resultBox = document.getElementById("rsvpResult");
   const summaryPreview = document.getElementById("summaryPreview");
-  const btnWA = document.getElementById("btnSendWhatsApp");
-  const btnEmail = document.getElementById("btnSendEmail");
   const btnCopy = document.getElementById("btnCopySummary");
   const submitBtn = form.querySelector('button[type="submit"]');
   const guestNameEl = document.getElementById("guestName");
@@ -165,28 +163,6 @@ function initRsvpForm() {
     const messageText = lines.join("\n");
 
     if (summaryPreview) summaryPreview.textContent = messageText;
-
-    const waNumber =
-      typeof CONFIG !== "undefined" ? String(CONFIG.whatsappNumber || "").trim() : "";
-    const emailAddress =
-      typeof CONFIG !== "undefined" ? String(CONFIG.emailAddress || "").trim() : "";
-
-    if (btnWA) {
-      if (waNumber) {
-        btnWA.href = `https://wa.me/${waNumber}?text=${encodeURIComponent(messageText)}`;
-        btnWA.classList.remove("hidden");
-      } else {
-        btnWA.classList.add("hidden");
-      }
-    }
-    if (btnEmail) {
-      if (emailAddress) {
-        btnEmail.href = `mailto:${emailAddress}?subject=${encodeURIComponent("RSVP Matrimonio - " + guestName)}&body=${encodeURIComponent(messageText)}`;
-        btnEmail.classList.remove("hidden");
-      } else {
-        btnEmail.classList.add("hidden");
-      }
-    }
 
     const rsvpEndpoint =
       typeof CONFIG !== "undefined" && CONFIG.rsvpEndpoint

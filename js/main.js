@@ -5,8 +5,6 @@
 const CONFIG = {
   // Cerimonia: lunedì 31 maggio 2027 alle 11:00, Europe/Rome (CEST, +02:00)
   weddingDateISO: "2027-05-31T11:00:00+02:00",
-  whatsappNumber: "",
-  emailAddress: "",
   // Endpoint della funzione Vercel che riceve le conferme (RSVP).
   // >>> DA CAMBIARE QUI se l'URL dell'API cambia. <<<
   // Se è vuoto, il modulo resta solo locale (riepilogo da copiare).
