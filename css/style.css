@@ -254,6 +254,14 @@ a:hover {
   margin: 0 0.15em;
 }
 
+/* Cognomi: leggermente più piccoli rispetto ai nomi */
+.couple-names .couple-surname {
+  font-size: 0.62em;
+  letter-spacing: 0.04em;
+  font-weight: 400;
+  opacity: 0.82;
+}
+
 .wax-divider {
   display: flex;
   align-items: center;
