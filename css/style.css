@@ -239,7 +239,7 @@ a:hover {
 .couple-names {
   font-family: var(--font-display);
   font-size: clamp(2.2rem, 6.5vw, 4.2rem);
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1.05;
   margin: 0;
   color: var(--ink);
@@ -257,8 +257,8 @@ a:hover {
 /* Cognomi: leggermente più piccoli rispetto ai nomi */
 .couple-names .couple-surname {
   font-size: inherit;
-  letter-spacing: 0.04em;
-  font-weight: 700;
+  letter-spacing: inherit;
+  font-weight: inherit;
   opacity: 1;
 }
 
