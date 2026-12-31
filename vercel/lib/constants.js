@@ -2,6 +2,8 @@
 // nessuna env var può aggiungere altre origini o wildcard.
 export const ALLOWED_ORIGINS = [
   "https://imeriosp.github.io",
+  "https://maxebetty.site",
+  "https://www.maxebetty.site",
   "https://maxebenny.site",
   "https://www.maxebenny.site"
 ];
