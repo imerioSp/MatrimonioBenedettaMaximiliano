@@ -16,15 +16,15 @@
   --peach: #CBD8C2;        /* salvia chiara (decorativa) */
   --peach-soft: #E5ECE0;
   --wax: #6B8764;          /* salvia media: bordi e accenti, mai testo */
-  --wax-dark: #3E5A45;     /* verde profondo (testi e pulsanti, AA su avorio) */
-  --wax-darker: #2C4433;
-  --gold: #4F6D47;         /* accento testuale e hover link */
+  --wax-dark: #354D3B;     /* verde profondo (testi e pulsanti, AA su avorio) */
+  --wax-darker: #263C2D;
+  --gold: #46623F;         /* accento testuale e hover link */
   --gold-light: #A8BD9F;   /* solo sfondo/filetto */
   --sky: #DDE9D4;          /* lavaggio verde chiaro */
   --sky-soft: #EEF5E8;
   --leaf: #4F6B49;         /* verde delle piante */
-  --ink: #2B2A23;
-  --ink-muted: #4A4D3F;
+  --ink: #25241F;
+  --ink-muted: #414438;
   --border: rgba(74, 102, 72, 0.30);
   --border-control: #78866F;  /* bordo di input, select, textarea, checkbox */
   --shadow-color: rgba(45, 60, 45, 0.10);
