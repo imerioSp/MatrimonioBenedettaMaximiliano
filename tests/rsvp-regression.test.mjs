@@ -91,8 +91,8 @@ const badgeText = (document) =>
 const submitButton = (document) =>
   document.querySelector('#rsvpForm button[type="submit"]');
 
-describe('Link "clicca qui": devono aprire Google Maps', () => {
-  it('ogni "(clicca qui)" è un link a Google Maps', () => {
+describe('Link "clicca qui": destinazioni consentite', () => {
+  it('ogni "(clicca qui)" rimanda a Google Maps, Google Search o Omio', () => {
     const dom = new JSDOM(readFileSync(INDEX_HTML, 'utf8'));
     const anchors = [...dom.window.document.querySelectorAll('a')].filter((a) =>
       a.textContent.includes('clicca qui')
@@ -102,8 +102,8 @@ describe('Link "clicca qui": devono aprire Google Maps', () => {
     for (const anchor of anchors) {
       assert.match(
         anchor.getAttribute('href') || '',
-        /^https:\/\/(www\.)?(google\.com\/maps|maps\.google\.com|omio\.com)/,
-        `"${anchor.textContent.trim()}" deve puntare a Google Maps o a Omio, non a ${anchor.getAttribute('href')}`
+        /^https:\/\/(www\.)?(google\.com\/maps|google\.com\/search(?=\?|$)|maps\.google\.com|omio\.com)/,
+        `"${anchor.textContent.trim()}" deve puntare a Google Maps, Google Search o Omio, non a ${anchor.getAttribute('href')}`
       );
       assert.equal(anchor.getAttribute('target'), '_blank');
       assert.match(anchor.getAttribute('rel') || '', /noopener/);
