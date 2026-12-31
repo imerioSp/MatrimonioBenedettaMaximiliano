@@ -4,7 +4,7 @@
   "private": true,
   "description": "Test di regressione del sito (HTML/RSVP) eseguiti in Node 20",
   "scripts": {
-    "test": "node --test tests/rsvp-stats.test.mjs tests/rsvp-regression.test.mjs"
+    "test": "node --test tests/rsvp-stats.test.mjs tests/rsvp-regression.test.mjs tests/navetta-contract.test.mjs"
   },
   "devDependencies": {
     "jsdom": "26.1.0"

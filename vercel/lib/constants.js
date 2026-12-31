@@ -30,10 +30,13 @@ export const DIETARY_VALUES = [
 // Auto: domanda facoltativa del modulo RSVP.
 export const CAR_VALUES = ["Sì, sono automunito", "No, non sono automunito"];
 
-// Navetta dal punto d'incontro (Piazzetta Pascoli) alla chiesa: domanda
-// facoltativa del modulo RSVP. I valori devono restare identici a quelli
-// inviati dal modulo (select #navetta) e mostrati nell'area riservata.
+// Navetta dal punto d'incontro (Via Saragat) alla chiesa: domanda
+// facoltativa del modulo RSVP. I primi 3 valori sono le opzioni correnti
+// del form; i 2 successivi restano per compatibilità con risposte già registrate.
 export const NAVETTA_VALUES = [
+  "Sì - da Via Saragat",
+  "Sì - altra fermata",
+  "No",
   "Sì, ho bisogno della navetta",
   "No, non ho bisogno della navetta"
 ];
