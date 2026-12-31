@@ -4,9 +4,11 @@ import { applyCors, isAllowedOrigin } from "../lib/cors.js";
 import { ALLOWED_ORIGINS } from "../lib/constants.js";
 import rsvpHandler from "../api/rsvp.js";
 
-// Le tre origini fisse nel codice: sito storico su GitHub Pages e nuovo dominio.
+// GitHub Pages e i due domini durante la migrazione.
 const EXPECTED = [
   "https://imeriosp.github.io",
+  "https://maxebetty.site",
+  "https://www.maxebetty.site",
   "https://maxebenny.site",
   "https://www.maxebenny.site"
 ];
@@ -16,6 +18,10 @@ const EXPECTED = [
 const OTHERS = [
   "https://evil.example",
   "http://imeriosp.github.io",
+  "http://maxebetty.site",
+  "http://www.maxebetty.site",
+  "https://maxebetty.site.evil.example",
+  "https://evil.maxebetty.site",
   "http://maxebenny.site",
   "http://www.maxebenny.site",
   "https://imeriosp.github.io.evil.example",
@@ -55,7 +61,7 @@ describe("CORS", () => {
     else process.env.ALLOWED_ORIGIN = previousEnv;
   });
 
-  it("le origini ammesse sono esattamente le tre previste", () => {
+  it("le origini ammesse sono esattamente le cinque previste", () => {
     assert.ok(Array.isArray(ALLOWED_ORIGINS));
     assert.deepEqual([...ALLOWED_ORIGINS].sort(), [...EXPECTED].sort());
     assert.equal(new Set(ALLOWED_ORIGINS).size, ALLOWED_ORIGINS.length);
@@ -158,9 +164,9 @@ describe("POST /api/rsvp e preflight OPTIONS", () => {
         assert.equal(res.getHeader("access-control-allow-origin"), origin);
       }
     } finally {
-      if (saved.blob !== undefined) process.env.BLOB_READ_WRITE_TOKEN = saved.blob;
-      if (saved.resend !== undefined) process.env.RESEND_API_KEY = saved.resend;
-      if (saved.export !== undefined) process.env.EXPORT_TOKEN = saved.export;
+      if (saved.blob !== undefined) process.env.BLOB_READ_WRITE_TOKEN = [redacted];
+      if (saved.resend !== undefined) process.env.RESEND_API_KEY = [redacted];
+      if (saved.export !== undefined) process.env.EXPORT_TOKEN = [redacted];
       if (saved.notify !== undefined) process.env.NOTIFY_EMAIL = saved.notify;
     }
   });
